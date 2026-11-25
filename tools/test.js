@@ -151,15 +151,15 @@ function call(handler, { method = 'POST', body = {}, query = {}, origin = 'https
   });
 
   console.log('SEO / AEO / GEO pages');
-  const htmls = ['index.html', 'planting.html', 'doctor.html', 'crops/index.html', 'states/index.html']
+  const htmls = ['index.html', 'planting.html', 'doctor.html', 'crops/index.html', 'states/index.html', 'faq.html', 'about.html']
     .concat(CROPS.map(c => `crops/${c.id}/index.html`), STATES.map(s => `states/${s.id}/index.html`));
   await ok(`${htmls.length} pages: title, description, canonical, one h1, valid JSON-LD`, () => {
     htmls.forEach(f => {
       const h = fs.readFileSync(path.join(ROOT, f), 'utf8');
       const title = (h.match(/<title>([^<]*)<\/title>/) || [])[1] || '';
-      assert.ok(title.length >= 10 && title.length <= 90, f + ' title length ' + title.length);
+      assert.ok(title.replace(/&#39;|&amp;|&quot;/g, 'x').length >= 10 && title.replace(/&#39;|&amp;|&quot;/g, 'x').length <= 60, f + ' title length ' + title.length);
       const desc = ((h.match(/<meta name="description" content="([^"]*)">/) || [])[1] || '').replace(/&#39;|&amp;|&quot;/g, 'x');
-      assert.ok(desc.length >= 50 && desc.length <= 165, f + ' description length ' + desc.length);
+      assert.ok(desc.length >= 50 && desc.length <= 155, f + ' description length ' + desc.length);
       assert.ok(/<link rel="canonical" href="https:\/\/[^"]+">/.test(h) && !h.includes('.example/'), f + ' canonical');
       assert.strictEqual((h.match(/<h1[\s>]/g) || []).length, 1, f + ' one h1');
       [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].forEach(m => JSON.parse(m[1]));
@@ -171,9 +171,9 @@ function call(handler, { method = 'POST', body = {}, query = {}, origin = 'https
       assert.ok(h.includes('class="answer-box"'), f); assert.ok(h.includes('"FAQPage"'), f);
     });
   });
-  await ok('sitemap lists 133 pages; robots.txt and llms.txt agree (GEO)', () => {
+  await ok('sitemap lists 135 pages; robots.txt and llms.txt agree (GEO)', () => {
     const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
-    assert.strictEqual((sm.match(/<url>/g) || []).length, 9 + 2 + 1 + CROPS.length + STATES.length);   // +1 = the weather page
+    assert.strictEqual((sm.match(/<url>/g) || []).length, 9 + 2 + 1 + 2 + CROPS.length + STATES.length);   // +1 = the weather page, +2 = faq and about
     assert.ok(fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8').includes('GPTBot'));
     assert.ok(fs.readFileSync(path.join(ROOT, 'llms.txt'), 'utf8').startsWith('# Harvest Calendar Naija'));
   });
@@ -240,7 +240,7 @@ function call(handler, { method = 'POST', body = {}, query = {}, origin = 'https
       const s = r.data.states.find(x => x.id === 'ogun'); assert.strictEqual(s.days[0].icon, '🌧️'); assert.strictEqual(s.days[0].max, 31); assert.strictEqual(s.weekRain, 12);
     });
     await ok('the weather page is in the sitemap; the personal My Farm page is not', async () => {
-      const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8'); assert.ok(sm.includes('/weather.html') && !sm.includes('/account.html'));
+      const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8'); assert.ok(sm.includes('/weather<') && !sm.includes('/account'));
       const a = fs.readFileSync(path.join(ROOT, 'account.html'), 'utf8'); assert.ok(a.includes("A forgotten PIN can't be recovered") && a.includes('noindex'));
     });
     global.fetch = real;

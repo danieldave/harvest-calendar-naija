@@ -10,9 +10,16 @@ Key facts:
 - Weather data: Open-Meteo.com (CC BY 4.0).
 
 ## Tools
-- [Is it time to plant?](https://harvest-calendar-naija.vercel.app/planting.html): live rain, soil and dry-spell check for any state and crop
-- [Farm Doctor](https://harvest-calendar-naija.vercel.app/doctor.html): describe a sick plant, get likely causes and safe steps
-- [12-month crop chart](https://harvest-calendar-naija.vercel.app/calendar.html)
+- [Is it time to plant?](https://harvest-calendar-naija.vercel.app/planting): live rain, soil and dry-spell check for any state and crop
+- [Farm Doctor](https://harvest-calendar-naija.vercel.app/doctor): describe a sick plant, get likely causes and safe steps
+- [12-month crop chart](https://harvest-calendar-naija.vercel.app/calendar)
+- [Weather across Nigeria](https://harvest-calendar-naija.vercel.app/weather)
+- [Planting seasons](https://harvest-calendar-naija.vercel.app/seasons)
+
+## Help and about
+- [Planting questions and answers](https://harvest-calendar-naija.vercel.app/faq): 12 short answers
+- [About / who built this](https://harvest-calendar-naija.vercel.app/about): made by ByteBusters students at Yewa College, Ilaro (Odu'a Investment Foundation)
+- [Full text for AI assistants](https://harvest-calendar-naija.vercel.app/llms-full.txt)
 
 ## Crop guides
 - [When to plant maize in Nigeria](https://harvest-calendar-naija.vercel.app/crops/maize/): plant March to June and August; harvest June to November

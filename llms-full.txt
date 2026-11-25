@@ -1,0 +1,524 @@
+# Harvest Calendar Naija
+
+> Harvest Calendar Naija is a free crop calendar for Nigeria, built by students of the ByteBusters Coding Club, Yewa College, Ilaro (Odu'a Investment Foundation), Ogun State. It shows when to plant and harvest 84 Nigerian crops in all 36 states and the FCT, checks live rain and soil moisture to say whether the rains have truly started, and has an AI Farm Doctor that explains crop diseases in 17 Nigerian languages.
+
+Key facts:
+- Nigerian rains start in the South around March-April and reach the far North around June.
+- The rains have truly started when about 20 mm of rain falls within 3 days; 10+ dry days in a row after planting can kill seedlings.
+- Dry-season (fadama/irrigated) crops such as wheat, onion and tomato are planted from November in the North.
+- Facts are checked against IITA, NAERLS, NRCRI, NCRI, NIHORT, CRIN, NIFOR, IAR and FAO. Always confirm local dates with an ADP extension officer.
+- Weather data: Open-Meteo.com (CC BY 4.0).
+
+## Tools
+- [Is it time to plant?](https://harvest-calendar-naija.vercel.app/planting): live rain, soil and dry-spell check for any state and crop
+- [Farm Doctor](https://harvest-calendar-naija.vercel.app/doctor): describe a sick plant, get likely causes and safe steps
+- [12-month crop chart](https://harvest-calendar-naija.vercel.app/calendar)
+- [Weather across Nigeria](https://harvest-calendar-naija.vercel.app/weather)
+- [Planting seasons](https://harvest-calendar-naija.vercel.app/seasons)
+
+## Help and about
+- [Planting questions and answers](https://harvest-calendar-naija.vercel.app/faq): 12 short answers
+- [About / who built this](https://harvest-calendar-naija.vercel.app/about): made by ByteBusters students at Yewa College, Ilaro (Odu'a Investment Foundation)
+- [Full text for AI assistants](https://harvest-calendar-naija.vercel.app/llms-full.txt)
+
+## Crop guides
+- [When to plant maize in Nigeria](https://harvest-calendar-naija.vercel.app/crops/maize/): plant March to June and August; harvest June to November
+- [When to plant rice in Nigeria](https://harvest-calendar-naija.vercel.app/crops/rice/): plant May to July and January to February; harvest April to May and September to December
+- [When to plant sorghum (guinea corn) in Nigeria](https://harvest-calendar-naija.vercel.app/crops/sorghum-guinea-corn/): plant May to July; harvest October to December
+- [When to plant pearl millet in Nigeria](https://harvest-calendar-naija.vercel.app/crops/pearl-millet/): plant May to July; harvest August to October
+- [When to plant wheat in Nigeria](https://harvest-calendar-naija.vercel.app/crops/wheat/): plant November to December; harvest February to April
+- [When to plant acha (fonio) in Nigeria](https://harvest-calendar-naija.vercel.app/crops/acha-fonio/): plant May to July; harvest August to November
+- [When to plant cowpea (beans) in Nigeria](https://harvest-calendar-naija.vercel.app/crops/cowpea-beans/): plant July to September; harvest September to November
+- [When to plant groundnut in Nigeria](https://harvest-calendar-naija.vercel.app/crops/groundnut/): plant May to July; harvest August to October
+- [When to plant soybean in Nigeria](https://harvest-calendar-naija.vercel.app/crops/soybean/): plant June to July; harvest October to November
+- [When to plant bambara groundnut in Nigeria](https://harvest-calendar-naija.vercel.app/crops/bambara-groundnut/): plant May to July; harvest September to November
+- [When to plant pigeon pea in Nigeria](https://harvest-calendar-naija.vercel.app/crops/pigeon-pea/): plant May to July; harvest November to January
+- [When to plant african yam bean in Nigeria](https://harvest-calendar-naija.vercel.app/crops/african-yam-bean/): plant April to June; harvest October to December
+- [When to plant sesame (beniseed) in Nigeria](https://harvest-calendar-naija.vercel.app/crops/sesame-beniseed/): plant June to July; harvest September to November
+- [When to plant sunflower in Nigeria](https://harvest-calendar-naija.vercel.app/crops/sunflower/): plant July to August; harvest October to November
+- [When to plant cassava in Nigeria](https://harvest-calendar-naija.vercel.app/crops/cassava/): plant March to June and September to October; harvest all year round
+- [When to plant white yam in Nigeria](https://harvest-calendar-naija.vercel.app/crops/white-yam/): plant February to April; harvest August to December
+- [When to plant water yam in Nigeria](https://harvest-calendar-naija.vercel.app/crops/water-yam/): plant March to May; harvest October to January
+- [When to plant cocoyam (taro) in Nigeria](https://harvest-calendar-naija.vercel.app/crops/cocoyam-taro/): plant March to May; harvest September to December
+- [When to plant sweet potato in Nigeria](https://harvest-calendar-naija.vercel.app/crops/sweet-potato/): plant April to July; harvest August to November
+- [When to plant irish potato in Nigeria](https://harvest-calendar-naija.vercel.app/crops/irish-potato/): plant April to May and October to November; harvest July to August and January to February
+- [When to plant tiger nut in Nigeria](https://harvest-calendar-naija.vercel.app/crops/tiger-nut/): plant May to July; harvest September to November
+- [When to plant tomato in Nigeria](https://harvest-calendar-naija.vercel.app/crops/tomato/): plant March to April and September to November; harvest June to July and January to April
+- [When to plant hot pepper in Nigeria](https://harvest-calendar-naija.vercel.app/crops/hot-pepper/): plant March to April and September to October; harvest June to August and December to March
+- [When to plant sweet pepper (tatashe) in Nigeria](https://harvest-calendar-naija.vercel.app/crops/sweet-pepper-tatashe/): plant September to November; harvest December to March
+- [When to plant onion in Nigeria](https://harvest-calendar-naija.vercel.app/crops/onion/): plant September to December; harvest February to April
+- [When to plant garlic in Nigeria](https://harvest-calendar-naija.vercel.app/crops/garlic/): plant October to November; harvest February to March
+- [When to plant okra in Nigeria](https://harvest-calendar-naija.vercel.app/crops/okra/): plant March to August; harvest May to October
+- [When to plant garden egg in Nigeria](https://harvest-calendar-naija.vercel.app/crops/garden-egg/): plant March to May and September; harvest June to September and December to January
+- [When to plant cucumber in Nigeria](https://harvest-calendar-naija.vercel.app/crops/cucumber/): plant March to April and September to November; harvest May to June and November to January
+- [When to plant egusi melon in Nigeria](https://harvest-calendar-naija.vercel.app/crops/egusi-melon/): plant April to June; harvest July to September
+- [When to plant green beans in Nigeria](https://harvest-calendar-naija.vercel.app/crops/green-beans/): plant September to November; harvest November to February
+- [When to plant cabbage in Nigeria](https://harvest-calendar-naija.vercel.app/crops/cabbage/): plant September to November; harvest December to March
+- [When to plant carrot in Nigeria](https://harvest-calendar-naija.vercel.app/crops/carrot/): plant September to November; harvest December to March
+- [When to plant pumpkin in Nigeria](https://harvest-calendar-naija.vercel.app/crops/pumpkin/): plant April to June; harvest August to October
+- [When to plant amaranth (efo tete) in Nigeria](https://harvest-calendar-naija.vercel.app/crops/amaranth-efo-tete/): plant March to October; harvest April to November
+- [When to plant celosia (soko) in Nigeria](https://harvest-calendar-naija.vercel.app/crops/celosia-soko/): plant March to September; harvest April to October
+- [When to plant fluted pumpkin (ugu) in Nigeria](https://harvest-calendar-naija.vercel.app/crops/fluted-pumpkin-ugu/): plant March to May; harvest May to December
+- [When to plant jute mallow (ewedu) in Nigeria](https://harvest-calendar-naija.vercel.app/crops/jute-mallow-ewedu/): plant April to July; harvest May to September
+- [When to plant waterleaf in Nigeria](https://harvest-calendar-naija.vercel.app/crops/waterleaf/): plant March to June; harvest April to November
+- [When to plant bitter leaf in Nigeria](https://harvest-calendar-naija.vercel.app/crops/bitter-leaf/): plant March to May; harvest all year round
+- [When to plant scent leaf in Nigeria](https://harvest-calendar-naija.vercel.app/crops/scent-leaf/): plant March to May; harvest all year round
+- [When to plant lettuce in Nigeria](https://harvest-calendar-naija.vercel.app/crops/lettuce/): plant September to November; harvest November to February
+- [When to plant moringa in Nigeria](https://harvest-calendar-naija.vercel.app/crops/moringa/): plant April to July; harvest all year round
+- [When to plant roselle (zobo) in Nigeria](https://harvest-calendar-naija.vercel.app/crops/roselle-zobo/): plant June to July; harvest October to December
+- [When to plant watermelon in Nigeria](https://harvest-calendar-naija.vercel.app/crops/watermelon/): plant October to January; harvest January to April
+- [When to plant pineapple in Nigeria](https://harvest-calendar-naija.vercel.app/crops/pineapple/): plant March to May; harvest November to April
+- [When to plant plantain in Nigeria](https://harvest-calendar-naija.vercel.app/crops/plantain/): plant March to May; harvest all year round
+- [When to plant banana in Nigeria](https://harvest-calendar-naija.vercel.app/crops/banana/): plant March to May; harvest all year round
+- [When to plant pawpaw (papaya) in Nigeria](https://harvest-calendar-naija.vercel.app/crops/pawpaw-papaya/): plant April to June; harvest all year round
+- [When to plant mango in Nigeria](https://harvest-calendar-naija.vercel.app/crops/mango/): plant June to July; harvest February to June
+- [When to plant sweet orange in Nigeria](https://harvest-calendar-naija.vercel.app/crops/sweet-orange/): plant June to July; harvest September to February
+- [When to plant lime & lemon in Nigeria](https://harvest-calendar-naija.vercel.app/crops/lime-lemon/): plant June to July; harvest all year round
+- [When to plant guava in Nigeria](https://harvest-calendar-naija.vercel.app/crops/guava/): plant June to July; harvest July to September and December to January
+- [When to plant cashew in Nigeria](https://harvest-calendar-naija.vercel.app/crops/cashew/): plant June to July; harvest February to May
+- [When to plant african pear (ube) in Nigeria](https://harvest-calendar-naija.vercel.app/crops/african-pear-ube/): plant June to July; harvest May to September
+- [When to plant avocado in Nigeria](https://harvest-calendar-naija.vercel.app/crops/avocado/): plant June to July; harvest May to September
+- [When to plant coconut in Nigeria](https://harvest-calendar-naija.vercel.app/crops/coconut/): plant April to July; harvest all year round
+- [When to plant date palm in Nigeria](https://harvest-calendar-naija.vercel.app/crops/date-palm/): plant June to August; harvest April to July
+- [When to plant african star apple in Nigeria](https://harvest-calendar-naija.vercel.app/crops/african-star-apple/): plant June to July; harvest December to March
+- [When to plant cocoa in Nigeria](https://harvest-calendar-naija.vercel.app/crops/cocoa/): plant April to June; harvest May to July and October to February
+- [When to plant oil palm in Nigeria](https://harvest-calendar-naija.vercel.app/crops/oil-palm/): plant April to July; harvest all year round
+- [When to plant rubber in Nigeria](https://harvest-calendar-naija.vercel.app/crops/rubber/): plant June to July; harvest all year round
+- [When to plant cotton in Nigeria](https://harvest-calendar-naija.vercel.app/crops/cotton/): plant June to July; harvest October to December
+- [When to plant sugarcane in Nigeria](https://harvest-calendar-naija.vercel.app/crops/sugarcane/): plant March to May and November to December; harvest November to April
+- [When to plant kola nut in Nigeria](https://harvest-calendar-naija.vercel.app/crops/kola-nut/): plant June to July; harvest October to February
+- [When to plant shea tree in Nigeria](https://harvest-calendar-naija.vercel.app/crops/shea-tree/): plant June to July; harvest April to August
+- [When to plant locust bean (iru) in Nigeria](https://harvest-calendar-naija.vercel.app/crops/locust-bean-iru/): plant June to July; harvest February to May
+- [When to plant coffee (robusta) in Nigeria](https://harvest-calendar-naija.vercel.app/crops/coffee-robusta/): plant June to July; harvest November to February
+- [When to plant tea in Nigeria](https://harvest-calendar-naija.vercel.app/crops/tea/): plant April to June; harvest April to October
+- [When to plant gum arabic (acacia) in Nigeria](https://harvest-calendar-naija.vercel.app/crops/gum-arabic-acacia/): plant July to August; harvest November to March
+- [When to plant ginger in Nigeria](https://harvest-calendar-naija.vercel.app/crops/ginger/): plant April to May; harvest December to February
+- [When to plant turmeric in Nigeria](https://harvest-calendar-naija.vercel.app/crops/turmeric/): plant April to May; harvest December to February
+- [When to plant spring onion in Nigeria](https://harvest-calendar-naija.vercel.app/crops/spring-onion/): plant March to October; harvest May to December
+- [When to plant tannia (new cocoyam) in Nigeria](https://harvest-calendar-naija.vercel.app/crops/tannia-new-cocoyam/): plant March to May; harvest November to January
+- [When to plant three-leaved yam (bitter yam) in Nigeria](https://harvest-calendar-naija.vercel.app/crops/three-leaved-yam-bitter-yam/): plant March to April; harvest October to December
+- [When to plant castor in Nigeria](https://harvest-calendar-naija.vercel.app/crops/castor/): plant June to July; harvest November to January
+- [When to plant kenaf in Nigeria](https://harvest-calendar-naija.vercel.app/crops/kenaf/): plant June to July; harvest September to November
+- [When to plant uziza in Nigeria](https://harvest-calendar-naija.vercel.app/crops/uziza/): plant March to May; harvest all year round
+- [When to plant cauliflower in Nigeria](https://harvest-calendar-naija.vercel.app/crops/cauliflower/): plant September to October; harvest December to February
+- [When to plant bitter kola in Nigeria](https://harvest-calendar-naija.vercel.app/crops/bitter-kola/): plant June to July; harvest July to October
+- [When to plant velvet tamarind (awin) in Nigeria](https://harvest-calendar-naija.vercel.app/crops/velvet-tamarind-awin/): plant June to July; harvest December to March
+- [When to plant tamarind in Nigeria](https://harvest-calendar-naija.vercel.app/crops/tamarind/): plant June to July; harvest January to April
+- [When to plant baobab in Nigeria](https://harvest-calendar-naija.vercel.app/crops/baobab/): plant June to July; harvest November to March
+- [When to plant lemongrass in Nigeria](https://harvest-calendar-naija.vercel.app/crops/lemongrass/): plant March to May; harvest all year round
+
+## State crop calendars
+- [What to plant in Sokoto](https://harvest-calendar-naija.vercel.app/states/sokoto/): North-West, rains June – September
+- [What to plant in Zamfara](https://harvest-calendar-naija.vercel.app/states/zamfara/): North-West, rains June – September
+- [What to plant in Katsina](https://harvest-calendar-naija.vercel.app/states/katsina/): North-West, rains June – September
+- [What to plant in Kano](https://harvest-calendar-naija.vercel.app/states/kano/): North-West, rains June – September
+- [What to plant in Jigawa](https://harvest-calendar-naija.vercel.app/states/jigawa/): North-West, rains June – September
+- [What to plant in Yobe](https://harvest-calendar-naija.vercel.app/states/yobe/): North-East, rains June – September
+- [What to plant in Borno](https://harvest-calendar-naija.vercel.app/states/borno/): North-East, rains June – September
+- [What to plant in Kebbi](https://harvest-calendar-naija.vercel.app/states/kebbi/): North-West, rains June – September
+- [What to plant in Niger](https://harvest-calendar-naija.vercel.app/states/niger/): North-Central, rains April – October
+- [What to plant in Kaduna](https://harvest-calendar-naija.vercel.app/states/kaduna/): North-West, rains May – October
+- [What to plant in Bauchi](https://harvest-calendar-naija.vercel.app/states/bauchi/): North-East, rains May – October
+- [What to plant in Gombe](https://harvest-calendar-naija.vercel.app/states/gombe/): North-East, rains May – October
+- [What to plant in Adamawa](https://harvest-calendar-naija.vercel.app/states/adamawa/): North-East, rains May – October
+- [What to plant in Kwara](https://harvest-calendar-naija.vercel.app/states/kwara/): North-Central, rains April – October
+- [What to plant in FCT](https://harvest-calendar-naija.vercel.app/states/fct/): North-Central, rains April – October
+- [What to plant in Nasarawa](https://harvest-calendar-naija.vercel.app/states/nasarawa/): North-Central, rains April – October
+- [What to plant in Plateau](https://harvest-calendar-naija.vercel.app/states/plateau/): North-Central, rains April – October
+- [What to plant in Taraba](https://harvest-calendar-naija.vercel.app/states/taraba/): North-East, rains April – October
+- [What to plant in Oyo](https://harvest-calendar-naija.vercel.app/states/oyo/): South-West, rains March – November (two peaks)
+- [What to plant in Osun](https://harvest-calendar-naija.vercel.app/states/osun/): South-West, rains March – November (two peaks)
+- [What to plant in Ekiti](https://harvest-calendar-naija.vercel.app/states/ekiti/): South-West, rains March – November (two peaks)
+- [What to plant in Kogi](https://harvest-calendar-naija.vercel.app/states/kogi/): North-Central, rains April – October
+- [What to plant in Benue](https://harvest-calendar-naija.vercel.app/states/benue/): North-Central, rains April – October
+- [What to plant in Ogun](https://harvest-calendar-naija.vercel.app/states/ogun/): South-West, rains March – November (two peaks)
+- [What to plant in Ondo](https://harvest-calendar-naija.vercel.app/states/ondo/): South-West, rains March – November (two peaks)
+- [What to plant in Edo](https://harvest-calendar-naija.vercel.app/states/edo/): South-South, rains March – November (two peaks)
+- [What to plant in Anambra](https://harvest-calendar-naija.vercel.app/states/anambra/): South-East, rains March – November (two peaks)
+- [What to plant in Enugu](https://harvest-calendar-naija.vercel.app/states/enugu/): South-East, rains March – November (two peaks)
+- [What to plant in Ebonyi](https://harvest-calendar-naija.vercel.app/states/ebonyi/): South-East, rains March – November (two peaks)
+- [What to plant in Cross River](https://harvest-calendar-naija.vercel.app/states/cross-river/): South-South, rains March – November (two peaks)
+- [What to plant in Lagos](https://harvest-calendar-naija.vercel.app/states/lagos/): South-West, rains March – November (two peaks)
+- [What to plant in Delta](https://harvest-calendar-naija.vercel.app/states/delta/): South-South, rains March – November (two peaks)
+- [What to plant in Imo](https://harvest-calendar-naija.vercel.app/states/imo/): South-East, rains March – November (two peaks)
+- [What to plant in Abia](https://harvest-calendar-naija.vercel.app/states/abia/): South-East, rains March – November (two peaks)
+- [What to plant in Akwa Ibom](https://harvest-calendar-naija.vercel.app/states/akwa-ibom/): South-South, rains March – November (two peaks)
+- [What to plant in Bayelsa](https://harvest-calendar-naija.vercel.app/states/bayelsa/): South-South, rains February/March – November (very wet)
+- [What to plant in Rivers](https://harvest-calendar-naija.vercel.app/states/rivers/): South-South, rains February/March – November (very wet)
+
+## About
+Harvest Calendar Naija was built by students of the ByteBusters coding club at Yewa College, Ilaro, Ogun State, Nigeria, with guidance from the ByteBusters Centre Lead. ByteBusters is a programme of Odu'a Investment Foundation. Free to use; no sign-up needed to read the guides.
+
+## Questions and answers (also at https://harvest-calendar-naija.vercel.app/faq)
+### When does the planting season start in Nigeria?
+It depends on where you are. The rains usually start in the South around March and April, reach the middle of the country around April and May, and reach the far North around June. The start can change from year to year, so check the rain where you live before you plant.
+
+### How do I know the rains have truly started?
+A good sign is about 20 mm of rain falling within 3 days. The first rains are sometimes a false start: if 10 or more dry days follow after you plant, young seedlings can die. Our live rain check looks at recent rain and soil moisture in your state.
+
+### When should I plant maize in Nigeria?
+Plant maize from March to June and August and harvest from June to November. South: 1st season March–April, 2nd season August. North: May–June with the rains.
+
+### When should I plant cassava in Nigeria?
+Plant cassava from March to June and September to October and harvest from all year round. Stems are planted at the start of the rains (March–June) or late rains (September–October). Roots are ready 9–18 months later.
+
+### What can I plant in Ogun State?
+Ogun State is in the South-West zone (humid rainforest) and its rains run March – November (two peaks). Open the Ogun State page to see which crops suit it and when to plant each one.
+
+### How do I find what to plant in my state?
+Open "What to plant in your state" and choose your state. Every one of the 36 states and the FCT has its own page with its rainy months and a list of crops that do well there.
+
+### What crops can I grow in the dry season?
+With water from a river, stream, well or irrigation (fadama farming), farmers grow crops such as tomato, onion, pepper and leafy vegetables in the dry season. In the North, dry-season wheat is planted from about November.
+
+### My crop leaves are turning yellow or have spots. What should I do?
+Describe what you see to the Farm Doctor: it lists likely causes, such as pests, disease, too much water or poor soil, and safe steps to try. For anything serious, show the plant to your local ADP extension officer.
+
+### Where do the planting dates on this website come from?
+From facts checked against Nigerian and international farm research bodies, including IITA, NAERLS, NRCRI, NIHORT and FAO. Weather comes from Open-Meteo. The dates are a guide, not a promise: always confirm with your local ADP extension officer.
+
+### Is Harvest Calendar Naija free? Do I need to sign up?
+Yes, it is free and you do not need an account to read the crop and state guides. An optional "My Farm" account saves your crops. The live rain check, weather and Farm Doctor need an internet connection.
+
+### Can I use it in Yoruba, Hausa or Igbo?
+The Farm Doctor can explain crop problems in 17 Nigerian languages, including Yoruba, Hausa, Igbo and Pidgin. Many crop pages also show the local names of each crop.
+
+### Who built Harvest Calendar Naija?
+Students of the ByteBusters coding club at Yewa College, Ilaro, Ogun State, built it. ByteBusters is a programme of Odu'a Investment Foundation.
+
+## Crop facts in full
+### Maize (Agbado (Yoruba), Masara (Hausa), Ọka (Igbo))
+Plant: March to June and August. Harvest: June to November. Zones: North-West, North-East, North-Central, South-West, South-East, South-South. Top states: Kaduna, Niger, Plateau, Katsina, Kano, Bauchi, Taraba, Oyo, Benue. South: 1st season March–April, 2nd season August. North: May–June with the rains. Planted early in the rainy season. Verify local dates. Dry cobs well before storing to prevent aflatoxin mould.
+Guide: https://harvest-calendar-naija.vercel.app/crops/maize/
+
+### Rice (Ìrẹsì (Yoruba), Shinkafa (Hausa), Osikapa (Igbo))
+Plant: May to July and January to February. Harvest: April to May and September to December. Zones: North-West, North-East, North-Central, South-West, South-East, South-South. Top states: Kebbi, Kano, Niger, Ebonyi, Benue, Jigawa, Kwara, Nasarawa, Taraba, Kaduna. Rain-fed: nursery May–June, transplant June–July, harvest September–December. Irrigated dry season: December–February, harvest April–May. Harvest when about 80–85% of grains turn straw-yellow. Dry paddy well before milling to avoid broken grains.
+Guide: https://harvest-calendar-naija.vercel.app/crops/rice/
+
+### Sorghum (Guinea corn) (Dawa (Hausa), Ọkà bàbà (Yoruba))
+Plant: May to July. Harvest: October to December. Zones: North-West, North-East, North-Central. Top states: Kano, Katsina, Kaduna, Bauchi, Borno, Gombe, Niger, Jigawa, Zamfara, Adamawa. Planted with the northern rains (May–July) and harvested as the dry season begins (October–December). Thresh and dry grain thoroughly. Store in airtight bags off the floor.
+Guide: https://harvest-calendar-naija.vercel.app/crops/sorghum-guinea-corn/
+
+### Pearl millet (Gero (Hausa), Jéró (Yoruba))
+Plant: May to July. Harvest: August to October. Zones: North-West, North-East. Top states: Sokoto, Kebbi, Katsina, Kano, Jigawa, Yobe, Borno, Zamfara. Sown with the first good northern rains (May–July). Early millet is harvested from August. Grows well with little rain. Harvest heads when grains are hard and dry.
+Guide: https://harvest-calendar-naija.vercel.app/crops/pearl-millet/
+
+### Wheat (Alkama (Hausa))
+Plant: November to December. Harvest: February to April. Zones: North-West, North-East. Top states: Kano, Jigawa, Kebbi, Sokoto, Katsina, Bauchi, Borno, Zamfara, Gombe. Irrigated dry-season crop. Sow mid-November to mid-December; harvest February–April. Sowing late exposes the crop to March heat and lowers yield. Sow on time.
+Guide: https://harvest-calendar-naija.vercel.app/crops/wheat/
+
+### Acha (Fonio) (Acha (Hausa), Fonio)
+Plant: May to July. Harvest: August to November. Zones: North-Central, North-West, North-East. Top states: Plateau, Bauchi, Kaduna, Nasarawa, Kebbi. Sown at the start of the rains; early types are ready in about 2–3 months. Weed early. The grains are tiny, so harvest before they shatter.
+Guide: https://harvest-calendar-naija.vercel.app/crops/acha-fonio/
+
+### Cowpea (Beans) (Ẹ̀wà (Yoruba), Wake (Hausa), Agwa (Igbo))
+Plant: July to September. Harvest: September to November. Zones: North-West, North-East, North-Central, South-West, South-East, South-South. Top states: Kano, Borno, Katsina, Kaduna, Zamfara, Sokoto, Bauchi, Gombe, Yobe, Niger. North: sown July–August so pods dry after the rains. South: sown August–September as a late-season crop. Store dry beans in hermetic triple-layer (PICS) bags to stop weevils without chemicals.
+Guide: https://harvest-calendar-naija.vercel.app/crops/cowpea-beans/
+
+### Groundnut (Ẹ̀pà (Yoruba), Gyaɗa (Hausa), Ahụekere (Igbo))
+Plant: May to July. Harvest: August to October. Zones: North-West, North-East, North-Central. Top states: Kano, Jigawa, Katsina, Niger, Bauchi, Taraba, Adamawa, Kaduna, Zamfara. Sown with the rains (May–July) and harvested 3–4 months later. Dry pods quickly after lifting. Damp groundnuts grow aflatoxin moulds.
+Guide: https://harvest-calendar-naija.vercel.app/crops/groundnut/
+
+### Soybean (Waken suya (Hausa))
+Plant: June to July. Harvest: October to November. Zones: North-Central, North-West, North-East. Top states: Benue, Kaduna, Nasarawa, Niger, Plateau, Kwara, Taraba, Kogi. Sown June–July; harvested October–November when leaves drop and pods rattle. Harvest promptly. Over-dry pods split open and drop seeds.
+Guide: https://harvest-calendar-naija.vercel.app/crops/soybean/
+
+### Bambara groundnut (Okpa (Igbo), Gurjiya (Hausa))
+Plant: May to July. Harvest: September to November. Zones: North-East, North-Central, North-West, South-East. Top states: Bauchi, Gombe, Plateau, Adamawa, Borno, Benue, Enugu. Sown with the rains and harvested about 4 months later. Store dry seeds in airtight containers to stop weevils.
+Guide: https://harvest-calendar-naija.vercel.app/crops/bambara-groundnut/
+
+### Pigeon pea (Fio-fio (Igbo))
+Plant: May to July. Harvest: November to January. Zones: North-Central, South-East, South-West, North-West. Top states: Benue, Enugu, Kogi, Ebonyi, Kaduna, Plateau, Niger. Sown in the rains; long-duration types are harvested in the dry season (November–January). Good for intercropping with maize or sorghum.
+Guide: https://harvest-calendar-naija.vercel.app/crops/pigeon-pea/
+
+### African yam bean (Azama / Ijiriji (Igbo), Sese (Yoruba))
+Plant: April to June. Harvest: October to December. Zones: South-East, South-South, North-Central. Top states: Enugu, Anambra, Ebonyi, Imo, Abia, Cross River, Benue. Sown early in the rains and staked like yam; harvested at the end of the year. Provide stakes, as the vines climb several metres.
+Guide: https://harvest-calendar-naija.vercel.app/crops/african-yam-bean/
+
+### Sesame (Beniseed) (Ridi (Hausa), Ìtànná (Yoruba))
+Plant: June to July. Harvest: September to November. Zones: North-Central, North-West, North-East. Top states: Nasarawa, Benue, Jigawa, Kano, Katsina, Gombe, Yobe, Taraba, Kogi, Plateau. Sown June–July; harvested September–November. Cut when the lower capsules turn yellow, before they split, then dry upright in bundles.
+Guide: https://harvest-calendar-naija.vercel.app/crops/sesame-beniseed/
+
+### Sunflower
+Plant: July to August. Harvest: October to November. Zones: North-West, North-East, North-Central. Top states: Kano, Kaduna, Bauchi, Plateau, Katsina, Jigawa. Sown in the later rains so seeds mature in the dry weather. Protect ripening heads from birds.
+Guide: https://harvest-calendar-naija.vercel.app/crops/sunflower/
+
+### Cassava (Ẹ̀gẹ́ / Gbaguda (Yoruba), Rogo (Hausa), Akpụ (Igbo))
+Plant: March to June and September to October. Harvest: all year round. Zones: North-West, North-East, North-Central, South-West, South-East, South-South. Top states: Benue, Kogi, Ogun, Oyo, Enugu, Imo, Cross River, Akwa Ibom, Delta, Ondo, Taraba, Nasarawa. Stems are planted at the start of the rains (March–June) or late rains (September–October). Roots are ready 9–18 months later. Roots spoil 2–3 days after harvest. Process into garri or flour quickly.
+Guide: https://harvest-calendar-naija.vercel.app/crops/cassava/
+
+### White yam (Iṣu (Yoruba), Doya (Hausa), Ji (Igbo))
+Plant: February to April. Harvest: August to December. Zones: North-Central, South-East, South-West, South-South, North-East. Top states: Benue, Niger, Taraba, Nasarawa, Kogi, Oyo, Enugu, Ebonyi, Kwara, Plateau, Cross River. Seed yams are planted February–April on mounds or ridges. New yam arrives from August; the main harvest is October–December. Store tubers in a shaded, airy yam barn. Do not bruise tubers.
+Guide: https://harvest-calendar-naija.vercel.app/crops/white-yam/
+
+### Water yam (Ewura (Yoruba), Ji abana / Mbala (Igbo))
+Plant: March to May. Harvest: October to January. Zones: South-East, South-West, South-South, North-Central. Top states: Enugu, Imo, Anambra, Ebonyi, Abia, Ogun, Cross River, Delta. Planted with the early rains and harvested from October. Stake vines so leaves get full sunlight.
+Guide: https://harvest-calendar-naija.vercel.app/crops/water-yam/
+
+### Cocoyam (Taro) (Kókò (Yoruba), Gwaza (Hausa), Ede (Igbo))
+Plant: March to May. Harvest: September to December. Zones: South-East, South-South, South-West, North-Central, North-West. Top states: Enugu, Imo, Anambra, Abia, Ebonyi, Kaduna, Plateau, Benue, Cross River, Akwa Ibom. Corms are planted early in the rains and harvested 6–9 months later. Grows best in moist, shaded spots.
+Guide: https://harvest-calendar-naija.vercel.app/crops/cocoyam-taro/
+
+### Sweet potato (Ọdunkun (Yoruba), Dankali (Hausa))
+Plant: April to July. Harvest: August to November. Zones: North-West, North-East, North-Central, South-West, South-East, South-South. Top states: Kano, Kaduna, Kwara, Niger, Benue, Plateau, Nasarawa, Oyo, Ogun, Kogi. Vine cuttings are planted in the rains and roots are ready in 3–5 months. It is also grown on irrigated fadama land. Harvest on time. Roots left too long get weevil damage.
+Guide: https://harvest-calendar-naija.vercel.app/crops/sweet-potato/
+
+### Irish potato (Dankalin Turawa (Hausa))
+Plant: April to May and October to November. Harvest: July to August and January to February. Zones: North-Central, North-West, North-East. Top states: Plateau, Kaduna, Bauchi, Kano, Taraba. Jos Plateau: rain-fed April–May (harvest July–August) and irrigated dry season October–November (harvest January–February). Store in a cool, dark, airy place so tubers don't turn green.
+Guide: https://harvest-calendar-naija.vercel.app/crops/irish-potato/
+
+### Tiger nut (Aya (Hausa), Imumu (Yoruba))
+Plant: May to July. Harvest: September to November. Zones: North-West, North-Central. Top states: Kano, Katsina, Kaduna, Niger, Kwara, Jigawa, Plateau. Planted with the rains and dug up about 3–4 months later. Grow in well-drained sandy soil, which makes harvesting easy.
+Guide: https://harvest-calendar-naija.vercel.app/crops/tiger-nut/
+
+### Tomato (Tòmátì (Yoruba), Tumatur (Hausa))
+Plant: March to April and September to November. Harvest: June to July and January to April. Zones: North-West, North-East, North-Central, South-West, South-East, South-South. Top states: Kano, Kaduna, Katsina, Plateau, Bauchi, Gombe, Jigawa, Sokoto, Benue, Oyo, Ogun. Main crop: nursery September–October, transplant October–November, harvest January–April in the North. Rain-fed crop: March–April. Pack fruits in plastic crates, not raffia baskets, to reduce crushing on the road.
+Guide: https://harvest-calendar-naija.vercel.app/crops/tomato/
+
+### Hot pepper (Ata rodo / Shombo (Yoruba), Barkono (Hausa))
+Plant: March to April and September to October. Harvest: June to August and December to March. Zones: North-West, North-East, North-Central, South-West, South-East, South-South. Top states: Kano, Kaduna, Katsina, Plateau, Jigawa, Oyo, Ogun, Benue. Rain-fed crop from March–April; irrigated dry-season crop from September–October. Pick fruits regularly to keep the plant producing.
+Guide: https://harvest-calendar-naija.vercel.app/crops/hot-pepper/
+
+### Sweet pepper (Tatashe) (Tàtàṣé (Yoruba), Tattasai (Hausa))
+Plant: September to November. Harvest: December to March. Zones: North-West, North-Central, North-East. Top states: Kano, Kaduna, Plateau, Katsina, Jigawa. Mostly a dry-season irrigated crop in the North. Water steadily. Uneven watering causes blossom-end rot.
+Guide: https://harvest-calendar-naija.vercel.app/crops/sweet-pepper-tatashe/
+
+### Onion (Àlùbọ́sà (Yoruba), Albasa (Hausa))
+Plant: September to December. Harvest: February to April. Zones: North-West, North-East, North-Central. Top states: Sokoto, Kano, Kebbi, Katsina, Jigawa, Zamfara, Bauchi, Kaduna, Plateau. Nursery September–October, transplant November–December, harvest February–April. Cure bulbs in the shade for 2–3 weeks, then store in airy stores.
+Guide: https://harvest-calendar-naija.vercel.app/crops/onion/
+
+### Garlic (Tafarnuwa (Hausa), Ayu (Yoruba))
+Plant: October to November. Harvest: February to March. Zones: North-West, North-Central. Top states: Kano, Katsina, Plateau, Kaduna, Jigawa, Sokoto. Cloves are planted October–November in the cool dry season; harvested February–March. Plant individual cloves, pointed end up.
+Guide: https://harvest-calendar-naija.vercel.app/crops/garlic/
+
+### Okra (Ila (Yoruba), Kubewa (Hausa), Okwuru (Igbo))
+Plant: March to August. Harvest: May to October. Zones: North-West, North-East, North-Central, South-West, South-East, South-South. Top states: Benue, Kogi, Oyo, Ogun, Enugu, Kano, Kaduna, Anambra. Sown through the rains (and in the dry season with irrigation). First pods in about 6–8 weeks. Harvest young, tender pods every 2–3 days.
+Guide: https://harvest-calendar-naija.vercel.app/crops/okra/
+
+### Garden egg (Igba (Yoruba), Añara (Igbo), Gauta (Hausa))
+Plant: March to May and September. Harvest: June to September and December to January. Zones: North-West, North-East, North-Central, South-West, South-East, South-South. Top states: Enugu, Anambra, Imo, Oyo, Ogun, Benue, Kogi, Kaduna. Raised in a nursery and transplanted in the rains; fruits in about 2–3 months. Pick fruits while firm and shiny.
+Guide: https://harvest-calendar-naija.vercel.app/crops/garden-egg/
+
+### Cucumber (Kokwamba (Hausa))
+Plant: March to April and September to November. Harvest: May to June and November to January. Zones: North-West, North-East, North-Central, South-West, South-East, South-South. Top states: Kano, Kaduna, Plateau, Oyo, Ogun, Lagos, Benue. Grows fast: fruits from about 45–60 days after sowing. Train vines on stakes or trellis for straighter, cleaner fruits.
+Guide: https://harvest-calendar-naija.vercel.app/crops/cucumber/
+
+### Egusi melon (Egusi (Yoruba/Igbo), Agushi (Hausa))
+Plant: April to June. Harvest: July to September. Zones: North-Central, South-West, South-East. Top states: Benue, Kogi, Oyo, Ogun, Enugu, Ondo, Kwara, Nasarawa, Ekiti. Sown early in the rains, often intercropped with maize or yam. Let fruits rot or ferment briefly, then wash and sun-dry the seeds.
+Guide: https://harvest-calendar-naija.vercel.app/crops/egusi-melon/
+
+### Green beans
+Plant: September to November. Harvest: November to February. Zones: North-Central, North-West. Top states: Plateau, Kaduna, Kano. A cool-season crop grown mostly on the Jos Plateau and in irrigated northern gardens. Pick pods before seeds bulge.
+Guide: https://harvest-calendar-naija.vercel.app/crops/green-beans/
+
+### Cabbage (Kabeji (Hausa))
+Plant: September to November. Harvest: December to March. Zones: North-Central, North-West, North-East. Top states: Plateau, Kano, Kaduna, Bauchi, Taraba. Year-round on the cool Jos Plateau; dry-season crop elsewhere in the North. Harvest heads when firm. Leaving them too long makes them split.
+Guide: https://harvest-calendar-naija.vercel.app/crops/cabbage/
+
+### Carrot (Karas (Hausa))
+Plant: September to November. Harvest: December to March. Zones: North-Central, North-West. Top states: Plateau, Kano, Kaduna. Cool-season crop sown directly; ready in about 3 months. Use loose, stone-free soil for straight roots.
+Guide: https://harvest-calendar-naija.vercel.app/crops/carrot/
+
+### Pumpkin (Elegede (Yoruba), Kabewa (Hausa))
+Plant: April to June. Harvest: August to October. Zones: North-West, North-East, North-Central, South-West, South-East, South-South. Top states: Kano, Kaduna, Benue, Plateau, Oyo, Bauchi. Sown at the start of the rains; fruits mature in 3–4 months. Harvest when the skin hardens and the stem dries.
+Guide: https://harvest-calendar-naija.vercel.app/crops/pumpkin/
+
+### Amaranth (Efo tete) (Ẹ̀fọ́ tẹ̀tẹ̀ (Yoruba), Alayyahu (Hausa))
+Plant: March to October. Harvest: April to November. Zones: North-West, North-East, North-Central, South-West, South-East, South-South. Top states: Oyo, Lagos, Ogun, Kano, Kaduna, Enugu, Plateau. Sown all through the rains (year-round with watering). Ready in 3–5 weeks. Sow in batches every 2–3 weeks for a steady supply.
+Guide: https://harvest-calendar-naija.vercel.app/crops/amaranth-efo-tete/
+
+### Celosia (Soko) (Ṣọ̀kọ̀ (Yoruba), Lagos spinach)
+Plant: March to September. Harvest: April to October. Zones: South-West, South-East, South-South. Top states: Lagos, Ogun, Oyo, Osun, Ondo, Ekiti. Sown through the rains; first cutting after about 4–6 weeks. Cut stems above a leaf node to let new shoots regrow.
+Guide: https://harvest-calendar-naija.vercel.app/crops/celosia-soko/
+
+### Fluted pumpkin (Ugu) (Ugu (Igbo), Ìkọn (Efik/Ibibio))
+Plant: March to May. Harvest: May to December. Zones: South-East, South-South, South-West. Top states: Imo, Anambra, Abia, Enugu, Akwa Ibom, Cross River, Rivers, Delta, Lagos. Seeds are planted early in the rains; leaves are cut repeatedly for months. Plant the whole seed on its side and provide a support for vines.
+Guide: https://harvest-calendar-naija.vercel.app/crops/fluted-pumpkin-ugu/
+
+### Jute mallow (Ewedu) (Ewédú (Yoruba), Ayoyo / Lalo (Hausa))
+Plant: April to July. Harvest: May to September. Zones: South-West, North-West, North-Central. Top states: Oyo, Ogun, Osun, Kano, Kaduna, Kwara. Sown in the rains; leaves are picked from about 5–6 weeks. Soak seeds in hot water before sowing for better germination.
+Guide: https://harvest-calendar-naija.vercel.app/crops/jute-mallow-ewedu/
+
+### Waterleaf (Gbure (Yoruba))
+Plant: March to June. Harvest: April to November. Zones: South-South, South-East, South-West. Top states: Cross River, Akwa Ibom, Rivers, Delta, Lagos, Ogun. Grows readily from stem cuttings in moist soil through the rains. Plant cuttings in moist, partly shaded beds.
+Guide: https://harvest-calendar-naija.vercel.app/crops/waterleaf/
+
+### Bitter leaf (Onugbu (Igbo), Ewúro (Yoruba), Shiwaka (Hausa))
+Plant: March to May. Harvest: all year round. Zones: North-West, North-East, North-Central, South-West, South-East, South-South. Top states: Anambra, Enugu, Imo, Oyo, Ogun, Benue. Stem cuttings are planted early in the rains; leaves are harvested all year. Prune regularly to keep a bushy plant with lots of young leaves.
+Guide: https://harvest-calendar-naija.vercel.app/crops/bitter-leaf/
+
+### Scent leaf (Nchanwu (Igbo), Efinrin (Yoruba), Daidoya (Hausa))
+Plant: March to May. Harvest: all year round. Zones: North-West, North-East, North-Central, South-West, South-East, South-South. Top states: Enugu, Imo, Oyo, Delta, Edo. Grown from seed or cuttings early in the rains; harvested all year. Pinch off flower heads to keep leaves tender.
+Guide: https://harvest-calendar-naija.vercel.app/crops/scent-leaf/
+
+### Lettuce
+Plant: September to November. Harvest: November to February. Zones: North-Central, North-West, South-West. Top states: Plateau, Kano, Kaduna, Lagos. Best in the cool dry season; ready about 6–8 weeks after transplanting. Water in the morning and give light shade when it is hot.
+Guide: https://harvest-calendar-naija.vercel.app/crops/lettuce/
+
+### Moringa (Zogale (Hausa))
+Plant: April to July. Harvest: all year round. Zones: North-West, North-East, North-Central, South-West, South-East, South-South. Top states: Kano, Kaduna, Katsina, Sokoto, Oyo, Kwara, Niger. Planted from seed or cuttings in the rains; leaves can be cut all year. Cut back to about 1 metre to keep leaves within reach.
+Guide: https://harvest-calendar-naija.vercel.app/crops/moringa/
+
+### Roselle (Zobo) (Yakuwa (Hausa), Zobo)
+Plant: June to July. Harvest: October to December. Zones: North-West, North-East, North-Central. Top states: Kano, Katsina, Jigawa, Kaduna, Bauchi, Gombe, Sokoto, Borno. Sown in the rains; flowers as days shorten and red calyces are picked October–December. Pick calyces when plump and dry them in the shade to keep the colour.
+Guide: https://harvest-calendar-naija.vercel.app/crops/roselle-zobo/
+
+### Watermelon (Kankana (Hausa))
+Plant: October to January. Harvest: January to April. Zones: North-West, North-East, North-Central. Top states: Kano, Katsina, Jigawa, Sokoto, Kebbi, Bauchi, Kaduna, Zamfara. Grown in the dry season on sandy, irrigated land; harvested about 3 months after sowing. Ripe melons sound hollow when tapped and have a yellow ground spot.
+Guide: https://harvest-calendar-naija.vercel.app/crops/watermelon/
+
+### Pineapple (Ọ̀pẹ òyìnbó (Yoruba), Abarba (Hausa))
+Plant: March to May. Harvest: November to April. Zones: South-West, South-South, South-East, North-Central. Top states: Edo, Ogun, Osun, Oyo, Delta, Cross River, Lagos, Kwara. Suckers are planted early in the rains; first fruits come 18–24 months later. Most fruit is sold in the dry season. Plant healthy suckers in well-drained soil.
+Guide: https://harvest-calendar-naija.vercel.app/crops/pineapple/
+
+### Plantain (Ọ̀gẹ̀dẹ̀ àgbagbà (Yoruba), Ogede (Igbo))
+Plant: March to May. Harvest: all year round. Zones: South-West, South-South, South-East. Top states: Ondo, Edo, Delta, Rivers, Ogun, Osun, Cross River, Imo, Akwa Ibom, Anambra. Suckers are planted early in the rains; bunches are ready about 10–14 months later, so harvest goes on all year. Prop heavy bunches with a pole to stop plants falling.
+Guide: https://harvest-calendar-naija.vercel.app/crops/plantain/
+
+### Banana (Ọ̀gẹ̀dẹ̀ wẹ́wẹ́ (Yoruba), Ayaba (Hausa))
+Plant: March to May. Harvest: all year round. Zones: South-West, South-South, South-East, North-Central, North-West. Top states: Ogun, Oyo, Osun, Ondo, Delta, Edo, Cross River, Kaduna. Planted early in the rains; harvested all year after the first 9–12 months. Remove extra suckers, keeping one strong follower per plant.
+Guide: https://harvest-calendar-naija.vercel.app/crops/banana/
+
+### Pawpaw (Papaya) (Ìbẹ́pẹ (Yoruba), Gwanda (Hausa))
+Plant: April to June. Harvest: all year round. Zones: North-West, North-East, North-Central, South-West, South-East, South-South. Top states: Oyo, Ogun, Lagos, Edo, Delta, Benue, Kaduna, Kano. Seedlings are planted in the rains; fruiting starts after about 8–10 months and continues all year. Plant on well-drained soil. Standing water kills pawpaw.
+Guide: https://harvest-calendar-naija.vercel.app/crops/pawpaw-papaya/
+
+### Mango (Mangoro)
+Plant: June to July. Harvest: February to June. Zones: North-Central, North-West, North-East, South-West. Top states: Benue, Kaduna, Niger, Kogi, Plateau, Nasarawa, Oyo, Kano. Seedlings are planted in the rains; fruits ripen mainly February–June. Plant grafted seedlings for faster and better fruit.
+Guide: https://harvest-calendar-naija.vercel.app/crops/mango/
+
+### Sweet orange (Ọsàn (Yoruba), Lemu (Hausa))
+Plant: June to July. Harvest: September to February. Zones: North-Central, South-West, South-East, South-South, North-West. Top states: Benue, Nasarawa, Kogi, Oyo, Ogun, Osun, Ekiti, Kaduna, Plateau. Budded seedlings are planted in the rains; the main harvest is late in the year. Plant budded (grafted) seedlings from a trusted nursery.
+Guide: https://harvest-calendar-naija.vercel.app/crops/sweet-orange/
+
+### Lime & Lemon (Ọsàn wẹ́wẹ́ (Yoruba))
+Plant: June to July. Harvest: all year round. Zones: North-Central, South-West, South-East, South-South, North-West. Top states: Benue, Ogun, Oyo, Kaduna, Plateau, Kogi. Planted in the rains; mature trees bear small crops through much of the year. Water young trees in the first dry season.
+Guide: https://harvest-calendar-naija.vercel.app/crops/lime-lemon/
+
+### Guava (Gilofa (Yoruba), Gwaiba (Hausa))
+Plant: June to July. Harvest: July to September and December to January. Zones: North-West, North-East, North-Central, South-West, South-East, South-South. Top states: Oyo, Ogun, Kaduna, Benue, Plateau, Kano. Planted in the rains; many trees fruit in two flushes a year. Pick fruits just as they soften and turn yellow-green.
+Guide: https://harvest-calendar-naija.vercel.app/crops/guava/
+
+### Cashew (Kaju (Yoruba), Kanju (Hausa))
+Plant: June to July. Harvest: February to May. Zones: North-Central, South-West, South-East, North-West. Top states: Kogi, Oyo, Enugu, Kwara, Niger, Nasarawa, Benue, Ogun, Osun, Ekiti, Kaduna. Planted in the rains; nuts are gathered in the dry season (February–May). Pick up fallen nuts often and sun-dry them before storing.
+Guide: https://harvest-calendar-naija.vercel.app/crops/cashew/
+
+### African pear (Ube) (Ube (Igbo))
+Plant: June to July. Harvest: May to September. Zones: South-East, South-South. Top states: Imo, Anambra, Enugu, Abia, Ebonyi, Cross River, Akwa Ibom, Delta, Edo. Planted in the rains; fruits ripen in the rainy season. Pick ripe purple fruits carefully; they bruise easily.
+Guide: https://harvest-calendar-naija.vercel.app/crops/african-pear-ube/
+
+### Avocado
+Plant: June to July. Harvest: May to September. Zones: North-Central, South-West, South-South, North-East, North-West. Top states: Plateau, Kaduna, Cross River, Ogun, Oyo, Taraba, Benue. Planted in the rains; the main fruit season is in the middle of the year. Avocado ripens after picking. Leave it to soften at room temperature.
+Guide: https://harvest-calendar-naija.vercel.app/crops/avocado/
+
+### Coconut (Àgbọn (Yoruba), Kwakwa (Hausa))
+Plant: April to July. Harvest: all year round. Zones: South-West, South-South. Top states: Lagos, Ogun, Rivers, Akwa Ibom, Cross River, Bayelsa, Delta, Ondo. Seedlings are planted in the rains; mature palms give nuts all year. Plant at least 8–9 m apart for good sunlight.
+Guide: https://harvest-calendar-naija.vercel.app/crops/coconut/
+
+### Date palm (Dabino (Hausa))
+Plant: June to August. Harvest: April to July. Zones: North-West, North-East. Top states: Borno, Yobe, Jigawa, Kano, Katsina, Sokoto, Kebbi, Bauchi. Offshoots are planted in the rains; fruits ripen in the hot dry months before the rains. Plant offshoots from proven female palms.
+Guide: https://harvest-calendar-naija.vercel.app/crops/date-palm/
+
+### African star apple (Agbalumo (Yoruba), Udara (Igbo))
+Plant: June to July. Harvest: December to March. Zones: South-West, South-East, South-South. Top states: Oyo, Ogun, Osun, Ondo, Ekiti, Edo, Enugu, Anambra, Imo. Planted in the rains; fruits fall in the dry season (December–March). Collect fallen fruits daily.
+Guide: https://harvest-calendar-naija.vercel.app/crops/african-star-apple/
+
+### Cocoa (Koko)
+Plant: April to June. Harvest: May to July and October to February. Zones: South-West, South-South, South-East, North-Central, North-East. Top states: Ondo, Cross River, Osun, Ogun, Oyo, Ekiti, Edo, Abia, Akwa Ibom, Kogi, Kwara, Taraba. Seedlings are transplanted early in the rains. Main crop: October–February; light crop: May–July. Ferment beans 5–6 days, then sun-dry well to get good quality.
+Guide: https://harvest-calendar-naija.vercel.app/crops/cocoa/
+
+### Oil palm (Ọ̀pẹ (Yoruba), Nkwụ (Igbo), Kwakwar manja (Hausa))
+Plant: April to July. Harvest: all year round. Zones: South-South, South-East, South-West. Top states: Akwa Ibom, Cross River, Rivers, Imo, Abia, Delta, Edo, Ondo, Anambra, Ogun. Seedlings are planted in the rains; bunches are cut all year, with a peak in the early part of the year. Process fresh fruit bunches within 1–2 days for good-quality oil.
+Guide: https://harvest-calendar-naija.vercel.app/crops/oil-palm/
+
+### Rubber (Roba)
+Plant: June to July. Harvest: all year round. Zones: South-South, South-West, South-East. Top states: Edo, Delta, Ondo, Ogun, Cross River, Akwa Ibom, Imo, Abia, Bayelsa. Budded stumps are planted in the rains; tapping starts after 6–7 years. Tap in the early morning when latex flows best.
+Guide: https://harvest-calendar-naija.vercel.app/crops/rubber/
+
+### Cotton (Òwú (Yoruba), Auduga (Hausa))
+Plant: June to July. Harvest: October to December. Zones: North-West, North-East, North-Central. Top states: Katsina, Zamfara, Kano, Kaduna, Gombe, Bauchi, Adamawa, Borno, Kebbi, Sokoto. Sown June–July; bolls are picked October–December. Pick only fully open, dry bolls, and keep lint clean.
+Guide: https://harvest-calendar-naija.vercel.app/crops/cotton/
+
+### Sugarcane (Ìrèké (Yoruba), Rake (Hausa))
+Plant: March to May and November to December. Harvest: November to April. Zones: North-Central, North-West, North-East, South-West. Top states: Kwara, Niger, Kano, Kaduna, Jigawa, Adamawa, Taraba, Kebbi. Setts are planted with the rains or under irrigation; cane is harvested in the dry season. Plant healthy setts with 2–3 buds each.
+Guide: https://harvest-calendar-naija.vercel.app/crops/sugarcane/
+
+### Kola nut (Obì (Yoruba/Igbo), Goro (Hausa))
+Plant: June to July. Harvest: October to February. Zones: South-West, North-Central, South-South. Top states: Ogun, Osun, Oyo, Ondo, Ekiti, Kwara, Kogi, Edo. Seedlings are planted in the rains; the main harvest is October–February. Cure nuts in baskets lined with fresh leaves to keep them moist.
+Guide: https://harvest-calendar-naija.vercel.app/crops/kola-nut/
+
+### Shea tree (Kaɗanya (Hausa), Emi (Yoruba))
+Plant: June to July. Harvest: April to August. Zones: North-Central, North-West, North-East, South-West. Top states: Niger, Kwara, Oyo, Kebbi, Kaduna, Kogi, Nasarawa, FCT, Benue, Bauchi. Fruits are gathered from about April to August, mostly from wild trees. Boil and dry nuts soon after collection to avoid mould.
+Guide: https://harvest-calendar-naija.vercel.app/crops/shea-tree/
+
+### Locust bean (Iru) (Ìrú (Yoruba), Dawadawa (Hausa))
+Plant: June to July. Harvest: February to May. Zones: North-Central, North-West, South-West, North-East. Top states: Kwara, Niger, Oyo, Kaduna, Kogi, Benue, Kebbi, Nasarawa, Bauchi. Pods ripen in the dry season, mostly from wild savanna trees. Collect ripe pods before they split.
+Guide: https://harvest-calendar-naija.vercel.app/crops/locust-bean-iru/
+
+### Coffee (Robusta) (Kofi)
+Plant: June to July. Harvest: November to February. Zones: South-West, North-Central, South-South, North-East. Top states: Kogi, Kwara, Ondo, Oyo, Ekiti, Cross River, Edo, Taraba. Planted in the rains; red cherries are picked in the dry season. Pick only red, ripe cherries.
+Guide: https://harvest-calendar-naija.vercel.app/crops/coffee-robusta/
+
+### Tea (Shayi (Hausa))
+Plant: April to June. Harvest: April to October. Zones: North-East. Top states: Taraba. Planted in the rains; leaves are plucked every 1–2 weeks while it rains. Pluck 'two leaves and a bud' for the best tea.
+Guide: https://harvest-calendar-naija.vercel.app/crops/tea/
+
+### Gum arabic (Acacia) (Ɗakwara (Hausa))
+Plant: July to August. Harvest: November to March. Zones: North-East, North-West. Top states: Borno, Yobe, Jigawa, Bauchi, Gombe, Adamawa, Kano, Katsina, Sokoto, Zamfara. Trees are tapped after the rains and the gum is collected in the dry season. Collect clean, light-coloured gum lumps for the best price.
+Guide: https://harvest-calendar-naija.vercel.app/crops/gum-arabic-acacia/
+
+### Ginger (Citta (Hausa), Atalẹ̀ (Yoruba))
+Plant: April to May. Harvest: December to February. Zones: North-West, North-Central. Top states: Kaduna, Nasarawa, Plateau, FCT, Niger, Benue. Rhizomes are planted April–May; dry ginger is harvested December–February. Use clean seed rhizomes and plant on well-drained ridges.
+Guide: https://harvest-calendar-naija.vercel.app/crops/ginger/
+
+### Turmeric (Gangamau (Hausa), Atalẹ̀ pupa (Yoruba))
+Plant: April to May. Harvest: December to February. Zones: North-West, North-Central, South-West. Top states: Kaduna, Plateau, Nasarawa, Niger, Benue, Ogun, Oyo. Planted with the early rains and harvested when leaves dry, 8–9 months later. Boil and sun-dry rhizomes before storage.
+Guide: https://harvest-calendar-naija.vercel.app/crops/turmeric/
+
+### Spring onion (Àlùbọ́sà eléwé (Yoruba))
+Plant: March to October. Harvest: May to December. Zones: North-West, North-East, North-Central, South-West, South-East, South-South. Top states: Kano, Plateau, Lagos, Oyo. Sown in beds year-round with water; leaves are cut in about 6–8 weeks. Cut leaves above the base so they regrow.
+Guide: https://harvest-calendar-naija.vercel.app/crops/spring-onion/
+
+### Tannia (New cocoyam) (Ede oyibo (Igbo))
+Plant: March to May. Harvest: November to January. Zones: South-East, South-South, South-West. Top states: Imo, Abia, Anambra, Enugu, Cross River, Ogun. Planted early in the rains; harvested about 9–12 months later. Store cormels in a cool, airy place.
+Guide: https://harvest-calendar-naija.vercel.app/crops/tannia-new-cocoyam/
+
+### Three-leaved yam (Bitter yam) (Ẹ̀súrú (Yoruba), Ona (Igbo))
+Plant: March to April. Harvest: October to December. Zones: South-West, South-East. Top states: Ogun, Oyo, Osun, Enugu, Anambra, Imo. Planted early in the rains and harvested late in the year. Cook within a day or two of harvest; tubers harden in storage.
+Guide: https://harvest-calendar-naija.vercel.app/crops/three-leaved-yam-bitter-yam/
+
+### Castor (Lára (Yoruba), Zurman (Hausa))
+Plant: June to July. Harvest: November to January. Zones: North-West, North-Central, North-East. Top states: Kano, Kaduna, Jigawa, Bauchi, Niger. Sown in the rains; spikes are harvested in the dry season. Keep seeds away from children and animals; they are poisonous.
+Guide: https://harvest-calendar-naija.vercel.app/crops/castor/
+
+### Kenaf (Rama (Hausa))
+Plant: June to July. Harvest: September to November. Zones: North-West, North-Central, South-West. Top states: Kano, Kaduna, Oyo, Kwara, Niger. Sown with the rains and cut for fibre when it begins to flower. Cut stems at early flowering for the best fibre.
+Guide: https://harvest-calendar-naija.vercel.app/crops/kenaf/
+
+### Uziza (Uziza (Igbo))
+Plant: March to May. Harvest: all year round. Zones: South-East, South-South. Top states: Imo, Abia, Anambra, Enugu, Cross River, Akwa Ibom. A climbing vine planted from cuttings in the rains; leaves and seeds are harvested over many months. Give the vine a tree or stake to climb in partial shade.
+Guide: https://harvest-calendar-naija.vercel.app/crops/uziza/
+
+### Cauliflower
+Plant: September to October. Harvest: December to February. Zones: North-Central. Top states: Plateau. A cool-season crop that does best on the Jos Plateau. Tie outer leaves over the curd to keep it white.
+Guide: https://harvest-calendar-naija.vercel.app/crops/cauliflower/
+
+### Bitter kola (Orógbó (Yoruba), Akilu (Igbo))
+Plant: June to July. Harvest: July to October. Zones: South-West, South-East, South-South. Top states: Ogun, Ondo, Osun, Edo, Delta, Imo, Anambra, Cross River. A rainforest tree; nuts are gathered from the middle of the rainy season. Store nuts in a cool, airy place.
+Guide: https://harvest-calendar-naija.vercel.app/crops/bitter-kola/
+
+### Velvet tamarind (Awin) (Awin (Yoruba), Icheku (Igbo))
+Plant: June to July. Harvest: December to March. Zones: South-West, South-East, North-Central. Top states: Oyo, Ogun, Osun, Kwara, Enugu, Anambra. A wild savanna/forest tree whose velvety black pods ripen in the dry season. Collect pods when they turn black and dry.
+Guide: https://harvest-calendar-naija.vercel.app/crops/velvet-tamarind-awin/
+
+### Tamarind (Tsamiya (Hausa))
+Plant: June to July. Harvest: January to April. Zones: North-West, North-East, North-Central. Top states: Sokoto, Kano, Katsina, Borno, Bauchi, Kaduna. A savanna tree whose brown pods ripen in the dry season. Harvest pods when the shell becomes brittle.
+Guide: https://harvest-calendar-naija.vercel.app/crops/tamarind/
+
+### Baobab (Kuka (Hausa), Ọ̀ṣẹ̀ (Yoruba))
+Plant: June to July. Harvest: November to March. Zones: North-West, North-East, North-Central. Top states: Kano, Katsina, Sokoto, Borno, Bauchi, Jigawa, Yobe. Young leaves are picked in the rains; fruit pods are collected in the dry season. Dry leaves in the shade to keep them green.
+Guide: https://harvest-calendar-naija.vercel.app/crops/baobab/
+
+### Lemongrass (Ewé tii (Yoruba), Achara ehi (Igbo))
+Plant: March to May. Harvest: all year round. Zones: North-West, North-East, North-Central, South-West, South-East, South-South. Top states: Oyo, Ogun, Enugu, Kaduna, Lagos. Clumps are divided and planted early in the rains; leaves are cut all year. Cut leaves about 10 cm above the ground so they regrow.
+Guide: https://harvest-calendar-naija.vercel.app/crops/lemongrass/
