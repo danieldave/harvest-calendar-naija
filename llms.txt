@@ -15,6 +15,9 @@ Key facts:
 - [12-month crop chart](https://harvest-calendar-naija.vercel.app/calendar)
 - [Weather across Nigeria](https://harvest-calendar-naija.vercel.app/weather)
 - [Planting seasons](https://harvest-calendar-naija.vercel.app/seasons)
+- [My state](https://harvest-calendar-naija.vercel.app/my-state): planting and harvest months adjusted for your state's farming zone (5 broad agro-ecological zones, general guidance), with planting reminders you can add to your phone calendar (.ics)
+- [Pests & diseases](https://harvest-calendar-naija.vercel.app/pests): signs, prevention and when to call an extension officer for 13 main crops; no chemical doses
+- [What's new](https://harvest-calendar-naija.vercel.app/whats-new): the latest tools from the ByteBusters team at Yewa College
 
 ## Help and about
 - [Planting questions and answers](https://harvest-calendar-naija.vercel.app/faq): 12 short answers

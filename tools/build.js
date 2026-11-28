@@ -28,6 +28,8 @@ const SITE = JSON.parse(fs.readFileSync(path.join(__dirname, 'site.json'), 'utf8
 const URL_ = SITE.url.replace(/\/$/, '');
 const TODAY = new Date().toISOString().slice(0, 10);
 const { MONTHS, ZONES, STATES, CATEGORIES, CROPS, SEASONS } = require('../js/data.js');
+const HZ = require('../js/zones.js');              // farming zones + phone reminders (My state)
+const { PEST_GUIDE } = require('../js/pests.js');  // pest & disease guide
 CROPS.forEach(c => { if (!c.id) c.id = c.n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); });
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -181,6 +183,7 @@ CROPS.forEach(c => {
             <h2>Diseases and pests of ${esc(c.n.toLowerCase())}</h2>
             <div class="our-list card"><ul>${c.d.map(d => `<li><b>${esc(d[0])}</b><span>${esc(d[1])}</span></li>`).join('')}</ul></div>
             <p><a class="btn btn-ghost" href="/doctor.html?crop=${c.id}">🩺 Something wrong with your ${esc(c.n.toLowerCase())}? Ask the Farm Doctor</a></p>
+            ${PEST_GUIDE.some(g => g.crop === c.id) ? `<p><a href="/pests#${c.id}">🐛 Signs and prevention of ${esc(c.n.toLowerCase())} pests and diseases →</a></p>` : ''}
             <h2>Best states for ${esc(c.n.toLowerCase())}</h2>
             <p>${c.st.length ? c.st.map(stateLink).join(' · ') : 'Grown in small amounts in many states.'}</p>
             <h2>Questions farmers ask</h2>
@@ -191,6 +194,11 @@ CROPS.forEach(c => {
               <h3>🌧️ Is it time to plant ${esc(c.n.toLowerCase())}?</h3>
               <p class="note">We check live rain and soil moisture for your state.</p>
               <a class="btn-gold" href="/planting.html?crop=${c.id}">Check my state</a>
+            </div>
+            <div class="card" style="margin-top:16px">
+              <h3>📍 Months for my state</h3>
+              <p class="note">See ${esc(c.n.toLowerCase())} months for your farming zone and add a reminder to your phone.</p>
+              <a class="btn btn-ghost" href="/my-state?crop=${c.id}">My state + reminders</a>
             </div>
             ${related.length ? `<div class="card" style="margin-top:16px"><h3>More ${esc((CATEGORIES[c.c] || '').toLowerCase())}</h3><ul class="link-grid" style="grid-template-columns:1fr">${related.map(x => `<li><a href="/crops/${x.id}/">${esc(x.e || '')} ${esc(x.n)}</a></li>`).join('')}</ul></div>` : ''}
           </aside>
@@ -242,6 +250,7 @@ STATES.forEach(s => {
           <div class="fact"><small>Capital (weather point)</small><b>${esc(s.cap)}</b></div>
         </div>
         <p><a class="btn-gold" href="/planting.html?state=${s.id}">🌧️ Live check: have the rains started in ${esc(s.n)}?</a></p>
+        <p><a class="btn btn-ghost" href="/my-state?state=${s.id}">📍 ${esc(s.n)} crop months (${esc(HZ.FARM_ZONES[HZ.zoneKeyOf(s)].name)} zone) + phone reminders</a></p>
         <div class="guide-body">
           <div>
             ${best.length ? `<h2>Best-known crops of ${esc(name)}</h2><ul class="link-grid">${best.map(c => `<li><a href="/crops/${c.id}/">${esc(c.e || '')} ${esc(c.n)}<small>plant ${esc(monthRange(c.p))}</small></a></li>`).join('')}</ul>` : ''}
@@ -312,6 +321,7 @@ const MAIN_TITLES = {
   'entries.html': 'My Crop Entries: Your Own Farm Calendar',
   'tips.html': 'How to Plant Right: Farming Tips for Nigeria'
 };
+const NEW_LINKS = '<li><a href="/my-state">My state + phone reminders</a></li>\n          <li><a href="/pests">Pests &amp; diseases guide</a></li>\n          <li><a href="/whats-new">What\'s new</a></li>';
 const FOOT_LINKS = '<li><a href="/faq">Questions &amp; answers (FAQ)</a></li>\n          <li><a href="/about">About / who built this</a></li>';
 MAIN.forEach(f => {
   const file = path.join(ROOT, f);
@@ -319,6 +329,7 @@ MAIN.forEach(f => {
   const url = URL_ + '/' + (f === 'index.html' ? '' : f.replace(/\.html$/, ''));
   if (MAIN_TITLES[f]) h = h.replace(/<title>[^<]*<\/title>/, `<title>${esc(MAIN_TITLES[f])}</title>`);
   if (!h.includes('href="/faq"')) h = h.replace('<li><a href="/tips.html">Farming tips</a></li>', '<li><a href="/tips.html">Farming tips</a></li>\n          ' + FOOT_LINKS);
+  if (!h.includes('href="/my-state"')) h = h.replace('<li><a href="/about">About / who built this</a></li>', '<li><a href="/about">About / who built this</a></li>\n          ' + NEW_LINKS);
   if (!h.includes('application/ld+json')) {
     const name = (h.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [, MAIN_TITLES[f]])[1].replace(/<[^>]+>/g, '').trim();
     const desc = (h.match(/<meta name="description" content="([^"]*)"/) || [, ''])[1];
@@ -458,6 +469,157 @@ write('account.html', page({
         </script>`
 }).replace('<meta name="robots" content="index, follow', '<meta name="robots" content="noindex, follow'));
 
+/* ---------- /my-state : "My state" calendar + "Add reminders to my phone" ---------- */
+const ZONE_FAQ = [
+  ['Why do planting months change from state to state in Nigeria?', 'The rains reach the South first, around March, and the far North last, around June. So a crop planted in March in Ogun may wait until June in Kano. Choose your state to see the months for your zone.'],
+  ['How are the zones on this page made?', 'Each state is put in one of 5 broad farming zones from its vegetation: Humid South, Middle Belt, Jos Plateau, Northern Guinea savanna and the Far North. The months are estimates for the whole zone, not for one village, so always confirm with your ADP extension officer.'],
+  ['How do I add planting reminders to my phone?', 'Tick "Remind me" on your crops, then tap "Add reminders to my phone". The site makes a calendar file on your phone. Open it and choose Google Calendar, Samsung Calendar or iPhone Calendar. Nothing is sent to us and no account is needed.']
+];
+write('my-state.html', page({
+  rel: 'my-state.html', title: 'My state: planting calendar and phone reminders',
+  description: 'Choose your Nigerian state to see planting and harvest months adjusted for your farming zone, then add planting reminders to your phone calendar.',
+  crumbs: [['Home', '/'], ['My state', '/my-state']], h1: '📍 My state: when to plant where I live',
+  sub: 'Pick your state. The calendar moves to your zone\'s rains, and you can save reminders in your phone.',
+  answer: 'Rains start around <b>March in the South</b>, <b>April in the Middle Belt</b>, <b>May in the Northern Guinea savanna</b> and <b>June in the Far North</b>. Choose your state below to see every crop\'s months for your zone. These are <b>general guides</b>, not promises.',
+  body: `
+        <div class="card ms-pickbar">
+          <label class="field"><span>My state</span><select id="msState"><option value="">Choose your state</option>${STATES.slice().sort((a, b) => a.n.localeCompare(b.n)).map(s => `<option value="${s.id}">${esc(s.n === 'FCT' ? 'FCT (Abuja)' : s.n)}</option>`).join('')}</select></label>
+          <label class="field"><span>Crop group</span><select id="msCat"><option value="all">All crops</option>${Object.entries(CATEGORIES).filter(([k]) => k !== 'my').map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select></label>
+          <label class="field"><span>Find a crop</span><input id="msFind" type="search" placeholder="e.g. maize, ewedu" autocomplete="off"></label>
+        </div>
+        <p id="msPickFirst" class="ms-empty">👆 Choose your state to see your calendar.</p>
+        <div id="msWrap" hidden>
+          <div class="card ms-zone" id="msZone" aria-live="polite"></div>
+          <div class="card ms-remind" id="msRemind">
+            <h2>📲 Add reminders to my phone</h2>
+            <p>Tick <b>Remind me</b> on the crops you grow. We make a calendar file with a reminder on the first day of each planting and harvest window. It is made on your phone: no account, nothing sent.</p>
+            <ul class="ms-picked" id="msPickedList"></ul>
+            <div class="ms-opts">
+              <label class="ms-opt"><input type="checkbox" id="msWantPlant" checked> Planting reminders</label>
+              <label class="ms-opt"><input type="checkbox" id="msWantHarvest" checked> Harvest reminders</label>
+              <label class="ms-opt"><input type="checkbox" id="msYearly" checked> Repeat for 3 years</label>
+            </div>
+            <button type="button" class="btn-gold" id="msIcs">📲 Add reminders to my phone</button>
+            <p class="ms-msg" id="msMsg" role="status"></p>
+            <ul class="ms-preview" id="msPreview"></ul>
+            <p class="note"><b>Android:</b> open the downloaded <b>.ics</b> file and choose Google Calendar or your calendar app. <b>iPhone:</b> it opens in Calendar; tap <b>Add All</b>.</p>
+          </div>
+          <h2 id="msCount" class="ms-count"></h2>
+          <p class="note"><span class="ms-tag p">Plant</span> green &nbsp; <span class="ms-tag h">Harvest</span> gold &nbsp; The outlined letter is this month.</p>
+          <div class="ms-grid" id="msList"></div>
+          <details class="ms-other" id="msOtherBox"><summary>Crops not common in your region (<span id="msOtherCount">0</span>)</summary>
+            <p class="note">These crops are not usually grown in your region. If you want to try one, ask your extension officer first.</p>
+            <div class="ms-grid" id="msOther"></div></details>
+        </div>
+        <h2>Questions farmers ask</h2>
+        ${faqHTML(ZONE_FAQ)}
+        <style>
+          .ms-pickbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}.ms-pickbar select,.ms-pickbar input{min-height:48px;font-size:1rem;width:100%}
+          .ms-empty{font-size:1.1rem;font-weight:600;padding:18px;border:2px dashed var(--line);border-radius:16px;text-align:center}
+          .ms-zone{margin-bottom:18px}.ms-zone-top{border-left:8px solid;padding-left:14px;margin-bottom:10px}.ms-zone-top small{display:block;font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.ms-zone-top b{display:block;font:600 1.5rem var(--display)}.ms-zone-top span{color:var(--muted)}
+          .ms-remind{margin-bottom:22px}.ms-remind h2{margin-top:0}.ms-picked{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+          .ms-chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--green-500);background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+          .ms-opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0 16px}.ms-opt{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;cursor:pointer}.ms-opt input,.ms-pick input{width:22px;height:22px;accent-color:var(--green-500)}
+          .ms-msg{font-weight:600;min-height:1.4em;margin:12px 0 4px}.ms-preview{margin:0 0 10px;padding-left:20px}.ms-preview li{margin:3px 0}
+          .ms-count{font-size:1.4rem;margin:8px 0 4px}.ms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:12px 0 22px}
+          .ms-crop{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}.ms-crop.on{border-color:var(--green-500);box-shadow:0 0 0 2px var(--green-500) inset}
+          .ms-pick{display:flex;gap:10px;align-items:center;cursor:pointer;min-height:44px}.ms-pick b{display:block;font-size:1.08rem}.ms-pick small{color:var(--muted);font-weight:600}
+          .ms-when{margin:0;font-size:.95rem}.ms-tag{display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;padding:2px 8px;border-radius:999px}.ms-tag.p{background:var(--green-500);color:#fff}.ms-tag.h{background:var(--gold-500);color:#2a1d00}
+          .ms-dry{display:block;font-size:.82rem;color:var(--muted);font-style:normal}.ms-strip span{padding:6px 0;font-size:.7rem}.ms-note{margin:0;font-size:.84rem}
+          .ms-link{font-weight:600;margin-top:auto;padding:8px 0 2px}.ms-other summary{cursor:pointer;font-weight:700;min-height:44px;padding:10px 0}
+        </style>
+        <script src="/js/zones.js" defer></script>
+        <script src="/js/mystate.js" defer></script>`,
+  schema: [faqLD(ZONE_FAQ), { '@type': 'WebApplication', name: 'My state planting calendar and phone reminders', applicationCategory: 'EducationalApplication', operatingSystem: 'Any (web browser)', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'NGN' }, url: URL_ + '/my-state' }]
+}));
+pages.push({ loc: '/my-state', pri: '0.9' });
+
+/* ---------- /pests : simple pest & disease guide for the main crops ---------- */
+const KIND = { pest: '🐛 Pest', disease: '🦠 Disease', weed: '🌿 Weed', storage: '📦 In storage' };
+const pestCrops = PEST_GUIDE.map(g => Object.assign({}, g, { c: CROPS.find(c => c.id === g.crop) })).filter(g => g.c);
+const PEST_FAQ = [
+  ['How do I stop pests and diseases on my farm without chemicals?', 'Start with prevention: plant clean seed and healthy cuttings, plant at the right time, rotate crops, keep the farm weed-free, remove sick plants early and store your harvest dry. These steps stop many problems before they start.'],
+  ['When should I call an agricultural extension officer?', 'When a problem spreads quickly, when many plants are affected, when you are not sure what it is, and always before you buy or use any pesticide. Take clear photos or a sick plant in a bag to your ADP office.'],
+  ['Does this guide say which pesticide to use?', 'No. Pesticide choices and amounts depend on the crop, the pest and the law, and wrong use can poison people, animals and water. Your ADP extension officer can tell you which products are approved in Nigeria and how to use them safely.']
+];
+write('pests.html', page({
+  rel: 'pests.html', title: 'Crop pests and diseases in Nigeria: a simple guide',
+  description: 'Signs, prevention and when to call an extension officer for pests and diseases of maize, cassava, yam, rice, cowpea, tomato and other main Nigerian crops.',
+  crumbs: [['Home', '/'], ['Pests & diseases', '/pests']], h1: '🐛 Pests &amp; diseases: a simple guide',
+  sub: `What to look for, how to prevent it, and when to ask for help, for ${pestCrops.length} main crops.`,
+  answer: 'Most crop problems are cheaper to <b>prevent</b> than to cure: plant clean seed at the right time, rotate crops, keep weeds down, remove sick plants early and store your harvest dry. When a problem spreads fast, or before you use any chemical, <b>ask your ADP extension officer</b>.',
+  body: `
+        <div class="card pg-safe" role="note">
+          <h2>⚠️ Safety first</h2>
+          <ul>
+            <li>This guide gives <b>no chemical names or doses</b>, on purpose. If a spray is needed, your <b>ADP extension officer</b> will say which product is approved in Nigeria and how to use it.</li>
+            <li>Read the label. Wear gloves, a mask, long sleeves and boots. Keep children and animals away.</li>
+            <li>Never keep farm chemicals in drink bottles, and never spray near wells, streams or just before rain.</li>
+          </ul>
+        </div>
+        <nav class="pg-jump" aria-label="Jump to a crop">${pestCrops.map(g => `<a href="#${g.crop}">${esc(g.c.e || '')} ${esc(g.c.n)}</a>`).join('')}</nav>
+        ${pestCrops.map(g => `
+        <section class="pg-crop" id="${g.crop}" aria-labelledby="h-${g.crop}">
+          <h2 id="h-${g.crop}">${esc(g.c.e || '')} ${esc(g.c.n)}</h2>
+          ${g.problems.map(p => `<details class="pg-item">
+            <summary><span class="pg-kind pg-${p.kind}">${KIND[p.kind]}</span> <b>${esc(p.name)}</b></summary>
+            <div class="pg-body">
+              <h3>What you see</h3><p>${esc(p.signs)}</p>
+              <h3>How to prevent it</h3><ul>${p.prevent.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+              <h3>Ask an extension officer when…</h3><p>${esc(p.ask)}</p>
+            </div></details>`).join('')}
+          <p class="pg-links"><a href="/crops/${g.crop}/">${esc(g.c.n)} planting guide →</a> <a href="/doctor.html?crop=${g.crop}">Describe a problem to the Farm Doctor →</a></p>
+        </section>`).join('')}
+        <div class="card pg-when">
+          <h2>📞 When to ask an extension officer (for any crop)</h2>
+          <ul>
+            <li>The problem is spreading from plant to plant, or across the farm, within days.</li>
+            <li>You do not know what it is, or it looks new in your area.</li>
+            <li>Your neighbours' farms have the same problem: it may need a community plan.</li>
+            <li><b>Always</b> before you buy or use a pesticide.</li>
+          </ul>
+          <p>Take clear photos (the whole plant, a close-up of the leaf, both sides) or a sick plant in a closed bag to your state's Agricultural Development Programme (ADP) office or extension officer.</p>
+        </div>
+        <h2>Questions farmers ask</h2>
+        ${faqHTML(PEST_FAQ)}
+        <style>
+          .pg-safe{border-left:6px solid var(--gold-500);margin-bottom:18px}.pg-safe h2,.pg-when h2{margin-top:0;font-size:1.3rem}.pg-safe ul,.pg-when ul{margin:0 0 6px;padding-left:20px}.pg-safe li,.pg-when li{margin:6px 0}
+          .pg-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.pg-jump a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);text-decoration:none;color:inherit;font-weight:600}
+          .pg-crop{scroll-margin-top:90px;margin-bottom:26px}.pg-crop h2{font-size:1.5rem;margin-bottom:10px}
+          .pg-item{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden}.pg-item summary{cursor:pointer;padding:14px 16px;min-height:48px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:1.05rem}
+          .pg-body{padding:0 16px 14px}.pg-body h3{font-size:1rem;margin:12px 0 4px}.pg-body p,.pg-body ul{margin:0}.pg-body ul{padding-left:20px}.pg-body li{margin:4px 0}
+          .pg-kind{font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--chip-off);color:var(--ink)}.pg-disease{background:var(--danger-bg);color:var(--danger-ink)}.pg-weed{background:var(--green-100);color:var(--green-900)}
+          .pg-links{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:600}.pg-links a{padding:8px 0}.pg-when{margin:10px 0 18px;border-left:6px solid var(--green-500)}
+        </style>`,
+  schema: [faqLD(PEST_FAQ), { '@type': 'Article', headline: 'Crop pests and diseases in Nigeria: a simple guide', inLanguage: 'en-NG', dateModified: TODAY, author: { '@id': URL_ + '/#org' }, publisher: { '@id': URL_ + '/#org' }, mainEntityOfPage: URL_ + '/pests', image: URL_ + '/images/og-image.png' }]
+}));
+pages.push({ loc: '/pests', pri: '0.8' });
+
+/* ---------- /whats-new : kid-friendly list of the new features ---------- */
+write('whats-new.html', page({
+  rel: 'whats-new.html', title: "What's new on Harvest Calendar Naija",
+  description: 'New on Harvest Calendar Naija: a calendar for your own state, planting reminders on your phone, and a simple pest and disease guide.',
+  crumbs: [['Home', '/'], ["What's new", '/whats-new']], h1: "✨ What's new",
+  answer: 'The ByteBusters team at Yewa College added three new tools. They work on any phone, need no account and send nothing about you anywhere.',
+  body: `
+        <div class="facts">
+          <div class="fact"><small>New tool 1</small><b>📍 My state</b></div>
+          <div class="fact"><small>New tool 2</small><b>📲 Phone reminders</b></div>
+          <div class="fact"><small>New tool 3</small><b>🐛 Pest &amp; disease guide</b></div>
+        </div>
+        <h2>📍 My state</h2>
+        <p>Rain comes to the South before the North, so farmers in Lagos and Kano plant at different times. Now you can pick your state and every crop's planting and harvest months move to match your area. We group the states into 5 big farming zones, and we always say clearly that the months are a guide, not a promise. The 12-month <a href="/calendar.html">Year chart</a> can switch to your state too.</p>
+        <h2>📲 Add reminders to my phone</h2>
+        <p>Tick the crops you grow, tap one button, and your phone gets a calendar file with a reminder at the start of each planting and harvest window. It works with Google Calendar and iPhone Calendar. No sign-up, no phone number.</p>
+        <h2>🐛 Pests &amp; diseases</h2>
+        <p>A simple guide for maize, cassava, yam, rice, beans, tomato and more: what the problem looks like, how to stop it before it starts, and when to call an extension officer. We do not tell anyone which chemical to spray: that is a job for the experts.</p>
+        <p class="ms-actions"><a class="btn-gold" href="/my-state">Open My state</a> <a class="btn btn-ghost" href="/pests">Open the pest guide</a></p>
+        <h2>Who made this?</h2>
+        <p>These tools were planned, coded and tested by <b>the ByteBusters team at Yewa College</b>, Ilaro, Ogun State. We checked every new page on a small phone screen and a laptop before putting it online.</p>`,
+  schema: [{ '@type': 'WebPage', name: "What's new on Harvest Calendar Naija", url: URL_ + '/whats-new', publisher: { '@id': URL_ + '/#org' } }]
+}));
+pages.push({ loc: '/whats-new', pri: '0.5' });
+
 /* ---------- /faq : the questions farmers and students in Nigeria search for (AEO) ---------- */
 const cropBy = n => CROPS.find(c => c.n.toLowerCase().startsWith(n));
 const MAIZE = cropBy('maize'), CASSAVA = cropBy('cassava'), OGUN = STATES.find(x => x.id === 'ogun');
@@ -569,6 +731,9 @@ Key facts:
 - [12-month crop chart](${URL_}/calendar)
 - [Weather across Nigeria](${URL_}/weather)
 - [Planting seasons](${URL_}/seasons)
+- [My state](${URL_}/my-state): planting and harvest months adjusted for your state's farming zone (5 broad agro-ecological zones, general guidance), with planting reminders you can add to your phone calendar (.ics)
+- [Pests & diseases](${URL_}/pests): signs, prevention and when to call an extension officer for ${PEST_GUIDE.length} main crops; no chemical doses
+- [What's new](${URL_}/whats-new): the latest tools from the ByteBusters team at Yewa College
 
 ## Help and about
 - [Planting questions and answers](${URL_}/faq): ${SITE_FAQ.length} short answers

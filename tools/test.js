@@ -150,8 +150,50 @@ function call(handler, { method = 'POST', body = {}, query = {}, origin = 'https
     [...src.matchAll(/say\("(reason\.\w+)"/g)].forEach(m => assert.ok(I.STRINGS.en[m[1]], m[1]));
   });
 
+  console.log('My state, phone reminders and the pest guide (js/zones.js, js/pests.js)');
+  const HZ = require('../js/zones.js');
+  const { PEST_GUIDE } = require('../js/pests.js');
+  await ok('every state is in one of the 5 farming zones (Ogun = Humid South, Kano = Far North)', () => {
+    STATES.forEach(s => assert.ok(HZ.FARM_ZONES[HZ.zoneKeyOf(s)], s.n));
+    assert.strictEqual(HZ.zoneKeyOf(state('ogun')), 'south'); assert.strictEqual(HZ.zoneKeyOf(state('kano')), 'sahel');
+    assert.strictEqual(HZ.zoneKeyOf(state('plateau')), 'plateau'); assert.strictEqual(HZ.zoneKeyOf(state('benue')), 'middle'); assert.strictEqual(HZ.zoneKeyOf(state('kaduna')), 'guinea');
+  });
+  await ok('maize is planted later in the Far North than in the South', () => {
+    const s = HZ.localMonths(crop('maize'), 'south', state('ogun')), n = HZ.localMonths(crop('maize'), 'sahel', state('kano'));
+    assert.ok(s.p.includes(3) && !n.p.includes(3) && n.p.includes(6)); assert.ok(Math.min(...n.h) > Math.min(...s.h));
+  });
+  await ok('dry-season crops stay in the dry season and are marked "needs water"', () => {
+    const w = HZ.localMonths(crop('wheat'), 'sahel', state('kano')); assert.deepStrictEqual(w.p, [11, 12]); assert.deepStrictEqual(w.dry, [11, 12]);
+    const o = HZ.localMonths(crop('onion'), 'middle', state('benue')); assert.ok(o.p.every(m => m >= 10)); assert.ok(!o.shifted);
+  });
+  await ok('zone months only use real months and every crop gets some', () => {
+    STATES.forEach(st => CROPS.forEach(c => { const L = HZ.localMonths(c, HZ.zoneKeyOf(st), st);
+      assert.ok(L.p.length && L.h.length, c.n + ' in ' + st.n); [...L.p, ...L.h].forEach(m => assert.ok(m >= 1 && m <= 12)); }));
+  });
+  await ok('the phone reminder file is a valid calendar (.ics)', () => {
+    const ev = HZ.eventsFor(crop('maize'), [3, 4, 8], 'plant');
+    assert.strictEqual(ev.length, 2, 'Mar-Apr and Aug are two windows');
+    const ics = HZ.makeICS(ev, { now: new Date(2026, 10, 27), yearly: true, zoneName: 'Humid South', site: 'https://harvest-calendar-naija.vercel.app' });
+    assert.ok(ics.startsWith('BEGIN:VCALENDAR\r\n') && ics.trim().endsWith('END:VCALENDAR'));
+    assert.strictEqual((ics.match(/BEGIN:VEVENT/g) || []).length, 2); assert.ok(ics.includes('DTSTART;VALUE=DATE:20270301')); assert.ok(ics.includes('DTSTART;VALUE=DATE:20270801'));
+    assert.ok(ics.includes('RRULE:FREQ=YEARLY;COUNT=3') && ics.includes('BEGIN:VALARM'));
+    ics.split('\r\n').forEach(l => assert.ok(l.length <= 75, 'line too long: ' + l));
+    assert.ok(/SUMMARY:.*Plant maize \(Mar to Apr\)/.test(ics));
+  });
+  await ok('pest guide: real crops, signs + prevention + when to ask, and no chemical doses', () => {
+    assert.ok(PEST_GUIDE.length >= 10);
+    PEST_GUIDE.forEach(g => { assert.ok(crop(g.crop), g.crop); g.problems.forEach(p => { assert.ok(p.signs && p.prevent.length && p.ask, p.name);
+      assert.ok(!/\b\d+\s?(ml|g|kg|l|litres?|grams?)\b|per (hectare|litre)/i.test(JSON.stringify(p)), 'dose in ' + p.name); }); });
+    const h = fs.readFileSync(path.join(ROOT, 'pests.html'), 'utf8'); assert.ok(h.includes('extension officer') && h.includes('"FAQPage"'));
+  });
+  await ok("my-state page labels months as general guidance; What's new credits the team", () => {
+    const h = fs.readFileSync(path.join(ROOT, 'my-state.html'), 'utf8'); assert.ok(/general guide/i.test(h) && h.includes('/js/zones.js') && h.includes('/js/mystate.js'));
+    assert.ok(fs.readFileSync(path.join(ROOT, 'whats-new.html'), 'utf8').includes('the ByteBusters team at Yewa College'));
+    assert.ok(fs.readFileSync(path.join(ROOT, 'calendar.html'), 'utf8').includes('id="chartState"'));
+  });
+
   console.log('SEO / AEO / GEO pages');
-  const htmls = ['index.html', 'planting.html', 'doctor.html', 'crops/index.html', 'states/index.html', 'faq.html', 'about.html']
+  const htmls = ['index.html', 'planting.html', 'doctor.html', 'crops/index.html', 'states/index.html', 'faq.html', 'about.html', 'my-state.html', 'pests.html', 'whats-new.html']
     .concat(CROPS.map(c => `crops/${c.id}/index.html`), STATES.map(s => `states/${s.id}/index.html`));
   await ok(`${htmls.length} pages: title, description, canonical, one h1, valid JSON-LD`, () => {
     htmls.forEach(f => {
@@ -171,9 +213,9 @@ function call(handler, { method = 'POST', body = {}, query = {}, origin = 'https
       assert.ok(h.includes('class="answer-box"'), f); assert.ok(h.includes('"FAQPage"'), f);
     });
   });
-  await ok('sitemap lists 135 pages; robots.txt and llms.txt agree (GEO)', () => {
+  await ok('sitemap lists 138 pages; robots.txt and llms.txt agree (GEO)', () => {
     const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
-    assert.strictEqual((sm.match(/<url>/g) || []).length, 9 + 2 + 1 + 2 + CROPS.length + STATES.length);   // +1 = the weather page, +2 = faq and about
+    assert.strictEqual((sm.match(/<url>/g) || []).length, 9 + 2 + 1 + 2 + 3 + CROPS.length + STATES.length);   // +1 = the weather page, +2 = faq and about, +3 = my-state, pests, whats-new
     assert.ok(fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8').includes('GPTBot'));
     assert.ok(fs.readFileSync(path.join(ROOT, 'llms.txt'), 'utf8').startsWith('# Harvest Calendar Naija'));
   });

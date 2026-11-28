@@ -15,6 +15,7 @@ const app = {
   chartCat: "all",        // year chart crop group
   chartRegion: "ALL",     // year chart region
   chartType: "both",      // year chart plant / harvest / both
+  chartState: "",         // year chart "My state": months adjusted to the state's farming zone (js/zones.js)
   libCat: "all",          // library crop group chip
   libText: "",            // library filter text
   mapCropId: "",          // crop highlighted on the map
@@ -219,8 +220,20 @@ function renderYearChart() {
     return '<th scope="col" class="' + (i + 1 === CURRENT_MONTH ? "now-col" : "") + '">' + m + "</th>";
   }).join("") + "</tr>";
 
+  // "My state": only crops of that state's region, with months for its farming zone (general guide)
+  const st = app.chartState && window.HCZones ? STATES.find(function (s) { return s.id === app.chartState; }) : null;
+  const zoneKey = st ? HCZones.zoneKeyOf(st) : "";
+  const note = $("#chartStateNote");
+  if (note) {
+    note.hidden = !st;
+    if (st) note.innerHTML = "📍 Showing months for <b>" + esc(HCZones.FARM_ZONES[zoneKey].name) + "</b> (" + esc(st.n) + "). These are estimates for the whole zone: confirm with your extension officer. <a href=\"/my-state?state=" + st.id + "\">Add reminders to my phone →</a>";
+  }
   const rows = allCrops().filter(function (c) {
-    return (app.chartCat === "all" || c.c === app.chartCat) && inRegion(c, app.chartRegion);
+    return (app.chartCat === "all" || c.c === app.chartCat) && (st ? (c.c === "my" || (c.z || []).indexOf(st.z) !== -1) : inRegion(c, app.chartRegion));
+  }).map(function (c) {
+    if (!st || c.c === "my") return c;
+    const L = HCZones.localMonths(c, zoneKey, st);
+    return Object.assign({}, c, { p: L.p, h: L.h });
   });
 
   if (!rows.length) { $("#yearBody").innerHTML = '<tr><td colspan="13" class="empty">No crops match these filters.</td></tr>'; return; }
@@ -650,6 +663,19 @@ function wireEvents() {
     catSel.addEventListener("change", function () { app.chartCat = catSel.value; renderYearChart(); });
   }
   on("#chartRegion", "change", function (ev) { app.chartRegion = ev.target.value; renderYearChart(); });
+  const stateSel = $("#chartState");
+  if (stateSel) {
+    STATES.slice().sort(function (a, b) { return a.n.localeCompare(b.n); }).forEach(function (s) { stateSel.add(new Option(s.n, s.id)); });
+    let mine = null; try { mine = localStorage.getItem("hc-state"); } catch (e) { /* storage blocked */ }
+    if (mine && STATES.some(function (s) { return s.id === mine; })) { stateSel.value = mine; app.chartState = mine; }
+    stateSel.addEventListener("change", function () {
+      app.chartState = stateSel.value;
+      if ($("#chartRegion")) $("#chartRegion").disabled = !!stateSel.value;
+      try { if (stateSel.value) localStorage.setItem("hc-state", stateSel.value); } catch (e) { /* storage blocked */ }
+      renderYearChart();
+    });
+    if ($("#chartRegion")) $("#chartRegion").disabled = !!app.chartState;
+  }
   document.querySelectorAll("input[name=chartType]").forEach(function (r) {
     r.addEventListener("change", function () { app.chartType = r.value; renderYearChart(); });
   });

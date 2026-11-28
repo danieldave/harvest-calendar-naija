@@ -163,6 +163,12 @@
               <option value="SS">South-South</option>
             </select>
           </label>
+          <label class="field">
+            <span>📍 My state (adjusts the months)</span>
+            <select id="chartState">
+              <option value="">All of Nigeria</option>
+            </select>
+          </label>
           <fieldset class="radio-group">
             <legend>Show</legend>
             <label><input type="radio" name="chartType" value="plant"> Plant</label>
@@ -170,6 +176,7 @@
             <label><input type="radio" name="chartType" value="both" checked> Both</label>
           </fieldset>
         </div>
+        <p class="note" id="chartStateNote" hidden></p>
         <!-- Legend for the table colours -->
         <div class="legend">
           <span><i class="lg lg-plant"></i> Planting</span>
@@ -217,6 +224,9 @@
           <li><a href="/tips.html">Farming tips</a></li>
           <li><a href="/faq">Questions &amp; answers (FAQ)</a></li>
           <li><a href="/about">About / who built this</a></li>
+          <li><a href="/my-state">My state + phone reminders</a></li>
+          <li><a href="/pests">Pests &amp; diseases guide</a></li>
+          <li><a href="/whats-new">What's new</a></li>
         </ul>
       </div>
       <div>
@@ -253,6 +263,7 @@
   <script src="/js/config.js" defer></script>
   <script src="/js/data.js" defer></script>
   <script src="/js/i18n.js" defer></script>
+  <script src="/js/zones.js" defer></script>
   <script src="/js/app.js" defer></script>
   <script src="/js/features.js" defer></script>
   <script src="/js/myfarm.js" defer></script>

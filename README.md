@@ -65,3 +65,9 @@ Today's weather and the 7-day rain total for every state capital, from Open-Mete
 - The dashboard shows your look-ups and **My Farm Year**: a printable chart of when to plant and harvest your own crops.
 - Safety: the PIN is stored only in scrambled form (scrypt); 5 wrong PINs lock a username for 15 minutes; sign-in lasts 30 days; an account can be deleted with its PIN.
 - Needs the Upstash database (`KV_REST_API_URL`, `KV_REST_API_TOKEN`). Optional extra secret: `ACCOUNT_SECRET` (set it once and never change it, or existing PINs stop working).
+
+## New: My state, phone reminders, pest & disease guide
+Built by the ByteBusters team at Yewa College. Listed in kid-friendly words at `/whats-new`.
+- **My state** (`/my-state`, `js/zones.js`, `js/mystate.js`): states are grouped into 5 broad zones from their vegetation in `js/data.js` (Humid South, Middle Belt, Jos Plateau, Northern Guinea savanna, Far North). The national months are narrowed to each zone's usual rain-fed planting window; dry-season months stay and are marked "needs irrigation or fadama". These are **estimates** and every page says so. The Year chart (`calendar.html`) also has a "My state" picker.
+- **Add reminders to my phone**: makes a standard `.ics` calendar file on the phone (no account, nothing sent).
+- **Pests & diseases** (`/pests`, `js/pests.js`): signs, prevention and when to ask an extension officer for 13 main crops. No brand names or chemical doses (a test checks this).
